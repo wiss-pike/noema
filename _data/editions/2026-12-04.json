@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-04",
+  "window": "2026-12-03 08:00 — 次日 08:00（北京时间）",
+  "lead": "今天的主线是 AI 把密码学的地基撬了一下：Anthropic 未发布模型给出针对后量子密码底层格问题的理论量子算法，美国 NSA 与八大科技巨头接连喊话加快迁移到后量子密码，比特币因此一度跌近 14%、最低约 5.09 万美元。政策侧，黄仁勋三天内第二次在国会作证，芯片出口管制与个人关系都被追问。产业侧 MiniMax 拿出 2.74 万亿参数的开源旗舰 M4、主推「国产模型配国产芯片」，Anthropic 宣布在印度设应用前沿实验室，编程智能体公司 Cognition 融资超 30 亿美元、估值 780 亿美元。时事三条：鲁比奥私下称俄罗斯无诚意谈判、与美国特使的乐观说法相矛盾；萨尔瓦多部队在海地夺取太子港附近要地；金正恩在天津访问。",
+  "note": "覆盖 2026-12-03 08:00 至 2026-12-04 08:00（北京时间）。本站上一次更新的日报是 11-26 期，本期与 11-26 期不重复：11-26 的 FCC／Starmind、GPT-6.2 蛋白质设计、标普评级、Neuralink、混元 Hy MT3、美国 301 关税、胡塞打炼油厂、神舟二十四号均不再出现；英伟达只写今天的新进展（参议院听证会），不重述评级。来源配比：8 条里 6 条以海外一手报道或外媒原创为主（The Verge、路透、美联社、《华尔街日报》、印度时报／法新社），国内来源（36氪、新智元、新华社、腾讯新闻）用于补细节与口径对照。AI 条目里 The Verge 属外网科技媒体。社媒一类本期只有一条补充视角（Cloudflare CEO 在 X 上的发言，已注明平台与账号、不作独立成条），没有可核实的一手账号内容单独成条，故未单列社媒源。未单列但同在 24 小时内的：美国上周初请失业金人数创逾 57 年新低、市场押注美联储下周加息、美元指数刷新近 21 个月高位；中国央行行长潘功胜称稳妥推进 AI 在金融领域应用、央行 12-04 开展 8000 亿元买断式逆回购；港交所就增设早间及晚间交易时段刊发讨论文件；OpenAI 发文讲衡量对齐的三种方法、ChatGPT 付费用户据报突破 1 亿；谷歌发布 Gemini 4 Live 实时音频模型（12-02）；英国 AI 安全研究所称前沿模型越来越难被有效监控；推理基础设施公司 Baseten 以 300 亿美元估值融资 30 亿美元；特斯拉与 SpaceX 据报加速合并谈判。",
+  "entries": [
+    {
+      "title": "Anthropic 模型挖出格密码理论弱点，美英与八大巨头急推后量子密码，比特币一度跌近 14%",
+      "category": "AI·安全",
+      "points": [
+        "11-30 Anthropic 公开四篇格密码（lattice cryptography）论文，其中一篇由尚未发布的内部研究模型辅助，给出针对「结构化模格」问题的量子准多项式时间算法——而这类问题正是后量子密码标准 ML-KEM、ML-DSA 的数学地基；配套还用 Lean 4（可让机器逐步校验推理的形式化证明工具）给出了可机检的证明。",
+        "12-02 美国国家安全局（NSA）与网络安全和基础设施安全局（CISA）、白宫网络办公室联合发声明，称近期 AI 进展对部分现有加密系统构成「重大威胁」，敦促国家安全系统尽快向 NIST 后量子密码（PQC）标准迁移；同日亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文八家联署支持。12-03 英国政府也敦促企业尽快换用抗量子的加密（路透）。",
+        "先把层次分清：多方评估这是理论突破，对已标准化、已部署的 PQC 不构成现实威胁（英国 NCSC 12-01 表态）；用于互联网、网银、邮箱的 RSA-2048 也尚未被攻破（金融时报）。把它读成「比特币已被破解」是误读。",
+        "市场还是砸了：12-03 比特币盘中一度跌近 14%、最低约 5.09 万美元，创 2024 年 8 月以来新低；加密总市值 24 小时内蒸发约 2000 亿美元、跌破 2 万亿美元，衍生品爆仓逾 20 亿美元，以太坊、Solana 跌超一成。同日美股涨跌不一（道指 -0.20%、标普 +0.06%、纳指 +0.34%），网络安全与量子计算概念股逆势大涨。（口径差异：The Verge 与路透落在「警告很凶、威胁尚未兑现」，国内标题更强调 AI 破解加密对市场的冲击。）",
+        "社媒补充视角：Cloudflare CEO 马修·普林斯（Matthew Prince）在 X 平台的账号发帖称「不要忽视、不要低估」，这句被多家媒体引用（一手社媒发言，非独立成条，仅作语气参照）。"
+      ],
+      "sources": [
+        {
+          "label": "The Verge（外网科技媒体：加密恐慌梳理）",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors"
+        },
+        {
+          "label": "Reuters（英国政府敦促企业更换加密，经 Mint 刊载）",
+          "url": "https://www.livemint.com/technology/britain-urges-firms-to-take-action-on-ai-encryption-threat-11796327063000.html"
+        },
+        {
+          "label": "36氪（八巨头联署与事件脉络）",
+          "url": "https://36kr.com/p/4097078189949955"
+        },
+        {
+          "label": "中央社（比特币与美股收盘数据）",
+          "url": "https://www.cna.com.tw/news/aopl/202612040019.aspx"
+        }
+      ]
+    },
+    {
+      "title": "黄仁勋出席美参议院听证会：芯片出口管制和个人关系都被追问",
+      "category": "AI·政策",
+      "points": [
+        "12-03 英伟达 CEO 黄仁勋以唯一证人身份出席美国参议院银行委员会的公开听证会，主题是「保护美国的人工智能优势：监管美国出口管制」，就 AI 芯片是否被走私或转运至中国、个人关系是否危及国家安全接受两党质询（路透、美联社）。",
+        "他的核心表态：美国必须赢得全球 AI 竞争，这关乎国家安全与经济；英伟达的责任是「全面遵守」美国政府政策；已新设首席合规官、董事会下设国家安全与出口管制监督委员会；相信自己没有把受限芯片卖给会被转运至中国的客户，也不认为新加坡数据中心公司 Megaspeed 转运过英伟达芯片。",
+        "同日多家外媒聚焦其私人关系：他承认 2024 年底至 2026 年初与 Megaspeed 前高管 Alice Huang 有婚外情，但否认分享过敏感或机密信息；称自己是主动辞职而非被迫下台，特朗普在听证会期间发帖力挺。",
+        "一个新程序动作：听证会结束时委员会表决通过，若商务部长卢特尼克不出席 12-17 针对英伟达的听证会，将对其发出传票。英伟达股价盘中一度跌 3.7%，但费城半导体指数当日收涨 3.90%。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters（听证会与个人关系）",
+          "url": "https://www.reuters.com/technology/nvidia-ceo-said-he-did-not-disclose-sexual-relationship-with-alice-huang-2026-12-03"
+        },
+        {
+          "label": "AP（美联社听证会报道，经 Yahoo 刊载）",
+          "url": "https://www.aol.com/articles/jensen-huang-meets-senate-scrutiny-165133000.html"
+        },
+        {
+          "label": "新华社（英文稿）",
+          "url": "https://english.news.cn/20261204/2f9bee329ad7435788392f5c4ec27390/c.html"
+        }
+      ]
+    },
+    {
+      "title": "MiniMax 发布 2.74 万亿参数开源旗舰 M4，主打「算力受限下的智能扩展」",
+      "category": "AI·模型",
+      "points": [
+        "12-03 晚 MiniMax 发布新一代旗舰 MiniMax M4：总参数 2.74 万亿、单 token 激活约 660 亿、原生支持 100 万 token 上下文，从预训练起统一处理文本／图像／视频，技术主题定为「算力约束下的智能扩展」（Scaling Intelligence Under Compute Constraints），同步公开 78 页技术报告。",
+        "首发落在自家 MiniMax Code，官方 API 已上线，并称将在几周后开源；Vercel 的 AI Gateway 已在 12-03 接入，模型标识 minimax/minimax-m4，可直接通过编码智能体工具调用。",
+        "最受关注的是「国产大模型配国产芯片」：报告称在算力上明显吃亏的华为昇腾芯片上跑出了接近英伟达顶级卡的吐字速度，还用国产软件反向跑自家模型做验证。",
+        "为什么值得看：在高端算力获取受限的条件下，这是把架构效率当成对冲硬件壁垒的一条路径；对写代码的人，官方把它的强项放在长程编码与前端代码，并自述对标的是一线海外前沿模型。"
+      ],
+      "sources": [
+        {
+          "label": "36氪（发布与技术主题）",
+          "url": "https://36kr.com/p/4097110350267394"
+        },
+        {
+          "label": "新智元（网易号，昇腾实测）",
+          "url": "https://www.163.com/dy/article/LD9742PQ0511ABV6.html"
+        },
+        {
+          "label": "同花顺（技术报告与国产芯片适配）",
+          "url": "https://m.10jqka.com.cn/20261204/c682525510.shtml"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic 宣布 2027 年初在印度设首个「应用前沿 AI 实验室」",
+      "category": "AI·产业",
+      "points": [
+        "12-03 Anthropic 宣布将在印度设立其首个专门的应用前沿 AI 实验室（applied frontier AI lab），计划 2027 年初启用，工程师派驻班加罗尔和德里（印度时报、法新社）。",
+        "定位是与政府机构、研究机构和非营利组织合作，把模型部署到公共服务场景，做「人口规模」的应用落地，而不只是卖 API。",
+        "为什么值得看：前沿 AI 公司正把重心从「卖模型」转向「落地部署」，印度是全球人口第一、政府数字化需求大的市场；这也是中美之外，AI 应用层竞争的一个新落点。"
+      ],
+      "sources": [
+        {
+          "label": "Times of India（印度时报）",
+          "url": "https://timesofindia.indiatimes.com/articleshowprint/136433985.cms"
+        },
+        {
+          "label": "AFP（法新社，经 Macau Business 刊载）",
+          "url": "https://macaubusiness.com/anthropic-to-set-up-applied-frontier-ai-lab-in-india"
+        }
+      ]
+    },
+    {
+      "title": "编程智能体公司 Cognition 融资超 30 亿美元，估值达 780 亿美元",
+      "category": "AI·产业",
+      "points": [
+        "12-03 AI 软件工程公司 Cognition（编程智能体 Devin 的开发方）宣布完成超过 30 亿美元融资，公司估值 780 亿美元，约七个月内估值翻了三倍；本轮由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures、Avenir 领投（路透）。",
+        "资金用在两处：发展能像团队成员一样持续承担软件开发和维护的 AI 智能体，以及加强软件安全能力；客户包括英伟达、梅赛德斯-奔驰等，收入年化run-rate据报超过 14 亿美元。",
+        "同日 AI 推理基础设施公司 Baseten 也宣布以 300 亿美元估值融资 30 亿美元，较约六个月前翻了一倍多（TechCrunch）。",
+        "为什么值得看：资本仍在给「AI 写代码／跑推理」这条链加杠杆——估值抬升很快，但对应用层真实收入兑现的要求也在同步抬高。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters（Cognition 融资，经 The Star 刊载）",
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round"
+        },
+        {
+          "label": "腾讯新闻（中文细节与资方）",
+          "url": "https://news.qq.com/rain/a/20261204A054NG00"
+        }
+      ]
+    },
+    {
+      "title": "鲁比奥私下称俄罗斯无诚意谈判，与美国特使的乐观评估相矛盾",
+      "category": "时事·地缘",
+      "points": [
+        "12-03 《华尔街日报》率先报道：美国国务卿鲁比奥 12-02 在布鲁塞尔北约外长会闭门环节告诉盟友，俄罗斯并未认真对待乌克兰和平协议谈判，这场冲突可能还会持续很久（路透另引四名知情人士）。",
+        "反差在于：这与特朗普特使维特科夫、库什纳本周早些时候向国会作出的较乐观评估直接矛盾，被视为华盛顿内部对「俄罗斯是否想停战」分歧最明确的信号之一。",
+        "鲁比奥把俄罗斯发动战争定性为「战略错误」，强调乌克兰在谈判桌上的筹码取决于其军事实力，呼吁欧洲加大对乌支持。",
+        "相关动作：12-03 俄方召见英国、法国大使，就一段被指为英法领导人讨论乌克兰战争的录音表态；加拿大外长在欧安组织会议上称对乌支持「疲劳不是一个选项」。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters（鲁比奥表态，经 The Star 刊载）",
+          "url": "https://www.thestar.com.my/news/world/2026/12/04/rubio-says-russia-not-serious-about-ukraine-peace-deal-sources-say"
+        },
+        {
+          "label": "The Wall Street Journal（经 Yahoo News 刊载）",
+          "url": "https://www.yahoo.com/news/politics/articles/rubio-told-nato-officials-russia-194650859.html"
+        }
+      ]
+    },
+    {
+      "title": "萨尔瓦多部队进入海地，与当地力量夺取太子港附近要地打击黑帮",
+      "category": "时事·国际",
+      "points": [
+        "12-03 路透社报道：一支萨尔瓦多部队与海地安全力量联合行动，从武装黑帮手中夺取了首都太子港附近的战略设施（含港口一带）。萨尔瓦多总统布克勒此前承诺派兵协助海地打击黑帮。",
+        "背景：海地长期陷于帮派暴力与政治真空，联合国授权的多国安全支助团推进艰难；萨尔瓦多的「铁腕治安」模式（大规模关押）此前已引发人权争议。",
+        "为什么值得看：这是拉美国家跨境派兵打击跨国犯罪的又一实例，也把「用强治安换稳定」的做法带进一个新的国家，后续治理与人权争议值得跟踪。"
+      ],
+      "sources": [
+        {
+          "label": "Reuters（海地行动）",
+          "url": "https://www.reuters.com/world/americas/salvadoran-troops-haiti-secure-strategic-facilities-gangs-2026-12-03"
+        },
+        {
+          "label": "The Straits Times（联合报道）",
+          "url": "https://www.straitstimes.com/world/salvadoran-troops-in-haiti-secure-strategic-facilities-from-gangs"
+        }
+      ]
+    },
+    {
+      "title": "金正恩在天津访问，王沪宁陪同",
+      "category": "时事·中国",
+      "points": [
+        "12-02 至 12-03 朝鲜劳动党总书记、国务委员长金正恩在中共中央政治局常委、全国政协主席王沪宁陪同下访问天津，参观考察天津港等（新华社）。",
+        "为什么值得看：这是近期中朝高层交往的一部分，行程安排与官方报道的措辞，是观察两国关系温度的一个窗口。"
+      ],
+      "sources": [
+        {
+          "label": "新华社（经中国网刊载）",
+          "url": "https://www.china.com.cn/txt/2026-12/04/content_118800035.shtml"
+        },
+        {
+          "label": "网易（转新华社）",
+          "url": "https://www.163.com/dy/article/LD9KBAF90514R9M0.html"
+        }
+      ]
+    }
+  ]
+}
