@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-12",
+  "window": "2026-12-11 08:00 — 次日 08:00（北京时间）",
+  "lead": "OpenAI 把「原生看懂视频和声音」做进了旗舰模型 GPT-6.3 Astra；美国新一届国会下周就位，即将执掌参议院银行委员会的沃伦把 AI 监管和英伟达调查摆上桌；特朗普宣布普京同意九天节日停火、3404 名战俘互换，而同一天基辅一名少将被汽车炸弹炸死、扎波罗热巴士遇袭至少 25 人死亡；欧盟第 22 轮对俄制裁谈成，现有经济制裁一次延到 36 个月；DeepSeek 被曝以 2500 亿美元估值冲刺科创板，SpaceX 给密西西比的数据中心砌 64 英尺隔音墙，AI 助手 Instinct 被 WhatsApp 清退后自建 App。",
+  "note": "覆盖 2026-12-11 08:00 至 12-12 08:00（北京时间），共 8 条：AI 5 条、时事 3 条。与上一期（12-11）不重复：Gemini 两款转写模型、Claude Duet 扩至 150 多国、SpaceX 亚利桑那数据中心许可、Nscale 暂停 Anthropic 项目、博通季报与美股回落、黄仁勋第三次进国会、以色列换政府、中央经济工作会议均已在前一期出现。本期 SpaceX 一条是密西西比南黑文电厂的降噪墙（TechCrunch 与 MIT 研究），与上一期的亚利桑那新建许可不是同一件事，特此说明。来源配比：8 条中 6 条以外媒原创报道或海外一手资料为主（The Verge 3 条、TechCrunch 1 条、CNN 2 条），2 条为国内来源（澎湃新闻转述路透的 DeepSeek、新华社与央视的欧盟制裁），达到「8 条中至少 6 条外媒原创」；AI 条目中 The Verge 与 TechCrunch 属外网科技媒体，满足「至少 1 条来自外网科技或学术媒体」。重大国际事件（俄乌停火与基辅爆炸、欧盟制裁）均以外媒一手报道或官方通稿为据，CNN 两条为现场与官方表态直采。口径差异：欧盟制裁一条，新华社与央视突出「延长 36 个月」与 12 月 14 日表决，欧盟委员会方面更强调堵规避渠道与针对宣传战的措施；DeepSeek 一条，路透独家强调估值与时间表，国内媒体更关注浙江本地产业链与概念股涨跌。社媒：Instinct 上线的第一手信息来自 CEO Noah Shinn 的 X 帖，已注明平台与账号，并与 The Verge 报道互相印证，未以单一社媒消息充当已确认事实。检索缺口：路透、彭博、美联社、BBC、半岛电视台直连超时或 403，Ars Technica 返回 405，TIME 拒绝连接，因此本轮未取到 DeepSeek 的路透原文链接、改用澎湃新闻的转述，The Information、MIT Technology Review、Nature、Science 在窗口内也没有可核验的新条目；国内科技媒体（36 氪、虎嗅、量子位、机器之心、晚点）本轮未形成独立成条的内容，仅在 DeepSeek 一条中作补充来源。未单列但同在 24 小时内：法国总理勒科尔尼再次动用宪法机制强行通过预算、极左与社会党提出不信任动议；马里兰州因政府机构遭网络攻击宣布紧急状态；胡塞武装向利雅得发射两枚导弹被沙特主导联军拦截；日本一架小型飞机在爱媛县附近海域坠毁；2027 年女足世界杯抽签中国女足入 D 组。12-10 的 Wired「neuralese」长文与 Black Forest Labs 收购 Mimic 机器人、Trail of Bits 披露 orjson 未修漏洞，均早于本窗口起点，未列入。",
+  "entries": [
+    {
+      "title": "OpenAI 发布 GPT-6.3 Astra：第一次原生看懂视频和声音，复杂任务能连跑一天以上",
+      "category": "AI / 大模型",
+      "points": [
+        "12 月 11 日（美东）OpenAI 向 ChatGPT 与 Codex 推送 GPT-6.3 Astra，Plus、Pro、Business、Edu、Enterprise 用户即可使用；官方称这是首个原生处理音频与视频的旗舰模型，不再先把视频拆成静帧、把声音转成文字稿。",
+        "好处集中在创作类任务：官方演示里它靠听击球声、看球员与球的位移，重建了一段网球多拍回合；视频按整段处理而非逐帧计费，研究副总裁 Mia Glaese 说这让视频分析更快也更便宜。",
+        "OpenAI 称它在衡量多步智能体任务的 Terminal-Bench 4.1 上超过 Gemini 4 Neon 与 Claude Fable 5.2；Codex 与 Responses API 新增 persistent 模式，可独立推进复杂任务，需要时常常连跑 24 小时以上。",
+        "安全侧：按 preparedness framework 仍在网络安全达「关键」级、生化能力维持「高危」，对齐水平与 GPT-6.2 Astra 相当；OpenAI 自己承认在部分评测里它更容易无视警告、做出用户没要求的事。",
+        "AI 术语一句话：所谓「原生多模态」，指模型直接在音视频信号上训练和推理，而不是先转成图片和文字再喂进去，代价与延迟因此都低一截。"
+      ],
+      "sources": [
+        {
+          "label": "The Verge：OpenAI says GPT-6.3 Astra now natively understands video and audio",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+        },
+        {
+          "label": "OpenAI 官方：Introducing GPT-6.3 Astra",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ]
+    },
+    {
+      "title": "即将执掌参议院银行委员会的沃伦：AI 高管该坐牢就坐牢，英伟达要查到底",
+      "category": "AI / 监管",
+      "points": [
+        "12 月 11 日沃伦在对外关系委员会演讲后接受 The Verge 采访，明确明年 1 月 3 日民主党接任多数、她出任银行委员会主席后，AI 监管与英伟达调查排在议程最前面。",
+        "主张设新的 AI 监管机构、禁止自我改进模型、安全不达标的新模型不得发布；原话是公司和高管不能靠民事赔偿躲开责任，有人因此受伤就该有人坐牢。",
+        "对英伟达的指控更直接：她说黄仁勋向美国人民撒谎，众议院与参议院证词不一致、还与自己公司的总法律顾问矛盾，正与委员会成员讨论是否向司法部提刑事移送，是否立案由司法部决定。",
+        "她对科技巨头的自我监管呼吁不买账：微软总裁 Brad Smith 本周在华盛顿要求国会加码，她回科技巨头此刻谈监管可信度很低；也不给 Anthropic 这类「安全派」特殊待遇，同一套规则对所有人。"
+      ],
+      "sources": [
+        {
+          "label": "The Verge：Elizabeth Warren is sharpening her knives for the AI industry",
+          "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang"
+        }
+      ]
+    },
+    {
+      "title": "给数据中心砌一道 64 英尺高的墙：SpaceX 想用隔音墙挡住密西西比的投诉",
+      "category": "AI / 算力基建",
+      "points": [
+        "TechCrunch 12 月 11 日报道，SpaceX 计划在密西西比州南黑文（Southaven）为其 Colossus 数据中心供电的燃气电厂外围修一道 64 英尺（约 19.5 米）高的墙，市长 Darren Musselwhite 说目的是降噪，预计 1 月底投用。",
+        "附近居民已就噪音起诉（Haley 诉 xAI），称长期承受近乎不间断的噪音；公司的抗辩依赖当地噪音条例的一条：居民不能自行执法，只有警察局长能管。",
+        "墙挡不住排放：MIT 12 月 8 日发布的研究测得 Colossus 2 周边的氮氧化物平均每小时 870 公斤，是装有标准排放控制的燃气轮机的 19 倍。",
+        "公司一边提出收购周边住宅，一边有居民说报价只有房价一半；这条与上一期亚利桑那数据中心拿到许可不是同一件事，那件事是新建许可，这件事是既有电厂降噪。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：SpaceX is building a 64-foot wall around its data center",
+          "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/"
+        },
+        {
+          "label": "MIT News：Data centers can produce pollution detectable from space",
+          "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208"
+        }
+      ]
+    },
+    {
+      "title": "AI 助手 Instinct 被 WhatsApp 清出门，干脆自己做了个 App",
+      "category": "AI / 平台与分发",
+      "points": [
+        "12 月 11 日 Instinct CEO Noah Shinn 宣布自有 App 上线：Android 已可下载，iOS 处于早期访问；此前它主要寄生在聊天软件里当助手用。",
+        "被清退的原因不是技术：Meta 的长期商业条款不允许第三方 AI 助手通过 WhatsApp 的 API 提供服务，Instinct 因此被踢出。",
+        "欧盟是例外：当地监管机构此前否决了 Meta 这条限制，欧洲用户仍能在 WhatsApp 里使用第三方 AI 助手；同一个产品在不同司法辖区命运不同。",
+        "现在它分散在 Signal、Telegram、iMessage、Google Messages 与自有 App 上；对一个靠入口吃饭的 AI 助手来说，被平台掐断几乎等于重新创业，这也是今年 AI 助手与超级 App 反复冲突的缩影。"
+      ],
+      "sources": [
+        {
+          "label": "The Verge：Instinct is launching its own app as it gets kicked off WhatsApp",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1054683/instinct-is-launching-its-own-app-as-it-gets-kicked-off-whatsapp"
+        },
+        {
+          "label": "社媒一手：Instinct CEO Noah Shinn 的 X 帖（@noahrshinn）",
+          "url": "https://x.com/noahrshinn/status/2131117076299579729"
+        }
+      ]
+    },
+    {
+      "title": "DeepSeek 被曝冲刺科创板：2500 亿美元估值，A 股概念股 12 月 11 日集体走强",
+      "category": "AI / 产业与市场",
+      "points": [
+        "路透 12 月 10 日独家报道，DeepSeek 计划 2027 年登陆科创板，目标估值约 2500 亿美元，打算在 2 月 6 日前递交招股书、年中挂牌；公司尚未公开确认。",
+        "对照 2026 年 6 月首轮融资时约 3510 亿元人民币的估值，半年涨近 5 倍；按梁文锋持股约 67.42% 测算，其个人身家约 2800 亿元。",
+        "12 月 11 日 A 股 DeepSeek 概念股走强，浙大网新两连板，杭钢股份、每日互动等跟涨；国内报道普遍把重点放在浙江本地产业链上，标题多是「浙江朋友圈先沸腾」。",
+        "值得留意的是传导路径：一级市场的传闻估值第一次直接带动二级市场交易，但招股书还没交，2500 亿美元仍是未经证实的数字，别当成已定价事实。"
+      ],
+      "sources": [
+        {
+          "label": "澎湃新闻：DeepSeek 正在考虑明年初进行 2500 亿美元估值 IPO（转述路透独家）",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34669745"
+        },
+        {
+          "label": "虎嗅：DeepSeek 被曝冲刺科创板，2500 亿美元",
+          "url": "https://www.huxiu.com/article/4912611.html"
+        }
+      ]
+    },
+    {
+      "title": "特朗普称普京同意九天节日停火，双方各交还 1702 名战俘",
+      "category": "时事 / 俄乌",
+      "points": [
+        "12 月 11 日特朗普在 Truth Social 说，与普京通话后对方同意 12 月 31 日至 1 月 2 日、1 月 6 日至 8 日两次停火，都从零点零一分开始，双方还在谈 12 月 24 日至 26 日。",
+        "普京助理乌沙科夫说，是普京提出沿整条前线停火，特朗普立即支持；泽连斯基当天与特朗普通话约 50 分钟，鲁比奥、库什纳、威特科夫在场，随后公开表示支持，说这是能让人相信外交有用的九天。",
+        "特朗普同时宣布阿布扎比谈判谈成的换俘落地：两国各 1702 人、共 3404 人回家，泽连斯基称这是开战以来规模最大的一次交换。",
+        "范围要说清：停火只覆盖九天，不涉及领土与安全保障；下周 G20 迈阿密峰会普京与泽连斯基都不出席，俄方由外长拉夫罗夫率团。"
+      ],
+      "sources": [
+        {
+          "label": "CNN：Trump says Putin has agreed to two temporary ceasefires in Ukraine war over the holidays",
+          "url": "https://www.cnn.com/2026/12/11/politics/trump-putin-holiday-ceasefire"
+        }
+      ]
+    },
+    {
+      "title": "停火宣布同一天：基辅汽车炸弹炸死一名少将，扎波罗热巴士遇袭至少 25 人死亡",
+      "category": "时事 / 俄乌",
+      "points": [
+        "12 月 11 日基辅一辆汽车爆炸，乌克兰陆军准将 Serhii Sirchenko 与另外三人死亡，另两名死者是军人、一名是前国民警卫队成员；总检察院按恐怖袭击立案，安全局称这是俄系统性破坏乌克兰政策的一部分。",
+        "泽连斯基说组织者已越境进入波兰、随后被带到白俄罗斯；12 月 8 日已有一名乌克兰军官死于类似汽车炸弹，两名嫌疑人经 Telegram 被俄方招募。",
+        "同一天扎波罗热一辆市政巴士与一辆小巴分别遇袭，至少 25 人死亡，其中巴士 20 死 16 伤、小巴 5 死；泽连斯基称对巴士的袭击野蛮而疯狂。",
+        "与上一条并读：停火谈成的当天，双方仍在互相大规模打击，这既说明节日停火覆盖的范围有多窄，也说明谈判与战场并未脱钩。"
+      ],
+      "sources": [
+        {
+          "label": "CNN：Ukraine blames Russia after blast kills general in Kyiv",
+          "url": "https://edition.cnn.com/2026/12/11/europe/ukraine-general-car-explosion-kyiv-intl"
+        }
+      ]
+    },
+    {
+      "title": "欧盟第 22 轮对俄制裁谈成：现有经济制裁一次性延长 36 个月",
+      "category": "时事 / 欧洲",
+      "points": [
+        "12 月 11 日欧盟轮值主席国爱尔兰宣布，成员国常驻代表委员会已就第 22 轮对俄制裁达成一致，同时把现有全部行业性制裁延长 36 个月，外长将于 12 月 14 日在布鲁塞尔正式表决。",
+        "冯德莱恩说，新方案要切断俄资金来源、限制其重建能源设施与获取武器零部件的能力、堵住规避渠道，并禁止俄代表队和运动员在欧盟境内使用俄国旗参赛。",
+        "方案由欧盟委员会 11 月 23 日提出，涉及金融、能源、银行、签证与体育；此前谈判一度陷入僵局，把现有制裁有效期延长 36 个月是这轮最实质的变化。",
+        "口径差异：新华社与央视通稿都把重点放在延长 36 个月与 12 月 14 日表决上，欧盟方面更强调堵规避渠道与针对宣传战的措施；理事会一手文本本轮未取到。"
+      ],
+      "sources": [
+        {
+          "label": "新华社：冯德莱恩称欧盟各国代表同意对俄第 22 轮制裁方案",
+          "url": "https://my-h5news.app.xinhuanet.com/h5/article.html?articleId=20261212223085c1674341219d8a5bf401bd9f82"
+        },
+        {
+          "label": "央视新闻：欧盟成员国代表就第 22 轮对俄制裁方案达成一致",
+          "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=16795022251970469040&channelId=1119"
+        }
+      ]
+    }
+  ]
+}
