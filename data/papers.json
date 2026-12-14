@@ -3,9 +3,14 @@
     "title": "Noema",
     "subtitle": "诺埃玛 · 论文精读归档",
     "intro": "每周一篇，只收 AI 核心技术方向。读过的论文按月留在这里，随时可以翻回去。",
-    "updated": "2026-11-23"
+    "updated": "2026-12-14"
   },
-  "directions": ["架构", "训练方法", "Agent", "评测"],
+  "directions": [
+    "架构",
+    "训练方法",
+    "Agent",
+    "评测"
+  ],
   "papers": [
     {
       "id": "2026-11-16-ncm",
@@ -16,7 +21,11 @@
       "titleEn": "Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation",
       "authors": "Hermann Kumbong、Ishan S. Khare（共同一作）、Iddah Mlauzi、Andrew Woen、Charles Ding、E. Kelly Buchanan、Azalia Mirhoseini、Christopher Ré（Stanford University）、Simran Arora（Together AI）；两位共同一作为通讯作者",
       "venue": "arXiv:2610.14162（cs.CL，交叉 cs.AI / cs.LG），v1 2026-10-09；作者团队博客 2026-10-12；第一作者 X 帖 2026-10-14",
-      "tags": ["非自回归生成", "VQ-VAE", "并行解码"],
+      "tags": [
+        "非自回归生成",
+        "VQ-VAE",
+        "并行解码"
+      ],
       "readTime": "约 2 小时",
       "oneLine": "把一段文本编码成「从粗到细」的离散码层级，每层并行生成，十来个前向就把整段写完，在 100M 参数这个量级上比最强扩散语言模型快 10–31 倍，训练见到的 token 也少 4–5 倍。",
       "links": {
@@ -26,41 +35,133 @@
         "code": "https://github.com/HazyResearch/ncm"
       },
       "body": [
-        {"t": "h", "text": "为什么值得读"},
-        {"t": "p", "text": "这篇动的不是某个模块，而是「语言模型只能一个字一个字往外吐」这个从 GPT-2 时代就没被真正推翻的假设。我们每天用的 LLM 都在按 token 顺序解码，非自回归这条线喊了很多年，多数工作停在「比自回归差一点但快一点」。Stanford Hazy Research 把图像里 VAR 的「下一尺度预测」搬进文本，在约一亿参数规模上把无条件生成、翻译、摘要、数独四类任务逐一跑完，还把代码、权重、分词后的数据全部放出来，作者自己也写了博客把设计取舍摊开讲。"},
-        {"t": "h", "text": "作者本人怎么说"},
-        {"t": "quote", "text": "However, DLMs still require many sampling steps, process the full sequence at each step, and often need many passes over the training data.", "note": "动机定得很具体：扩散能并行，但步数多、每步都要算整条序列、还要反复过数据，这三条是这篇要打的靶子。"},
-        {"t": "quote", "text": "Across a wide range of tasks (unconditional generation, translation, summarization, and reasoning), NCM achieves competitive or better quality than strong diffusion baselines while generating text 10–31× faster and seeing 4–5× fewer training tokens.", "note": "博客 TL;DR 给了完整承诺，口径是「对比扩散基线」，不是「对比自回归」。"},
-        {"t": "quote", "text": "Efficiency in the diffusion language modeling literature is often reported through the number of function evaluations (NFE), which overlooks potentially substantial differences in the cost per evaluation.", "note": "NFE（function evaluation，前向调用次数）是扩散圈的老指标，但每步成本不同，所以他们改报单张 H100 的墙钟时间。"},
-        {"t": "quote", "text": "each level has its own codebook, nested dropout encourages earlier levels to capture meaningful information without relying on later levels, and a token-level reconstruction objective promotes accurate text recovery.", "note": "把图像那套搬到文本，他们自己点出改了三处：每层独立码本、nested dropout 逼前几层单独就有信息量、加 token 级重建目标。"},
-        {"t": "quote", "text": "NCM fixes both the hierarchy depth K and the per-level lengths ℓk, so even short continuations traverse the full hierarchy. Our main experiments use generators of roughly 100M parameters, and our scaling study extends to 725M parameters on LM1B.", "note": "局限是他们自己写在附录里的：层级深度和每层长度写死，写一句话也要走完全部层级；主实验 100M，规模只探到 725M 且只在 LM1B。"},
-        {"t": "h", "text": "问题背景"},
-        {"t": "p", "text": "自回归一步一个 token，KV cache 好用但顺序不可并行；扩散语言模型整条序列一起预测，可步数一少就掉质量，蒸馏成少步学生会牺牲多样性。作者走的第三条路是层级：先定骨架，再补细节，层数远小于 token 数。"},
-        {"t": "h", "text": "方法核心"},
-        {"t": "p", "text": "两阶段。第一阶段训多尺度残差 VQ-VAE（vector quantization，把连续向量换成码本里最近的离散码）：编码器给每个位置一个隐向量，第 k 层只量化前面各层留下的残差，层号越大码数越多，最后一层等于 token 长度；附录 A 给了 ELBO 推导，冻结分词器后只有生成项参与训练。"},
-        {"t": "p", "text": "第二阶段冻结分词器，训一个普通 transformer 从累计重建预测第 k 层，层内所有码互相独立、一次并行出，block-diagonal attention 把同层遮住；训练时全部层一次前向算完交叉熵，并随机破坏一部分条件码（平均 0.5）逼模型会纠错。LM1B 配置是 12 层、每层码本 8192、层长从 1 条码线性涨到 128 条，生成器 12 个 block、宽 768、约 97M。"},
-        {"t": "h", "text": "快是怎么来的"},
-        {"t": "p", "text": "这是最值得学的一层。扩散每步都要对整条序列跑一次前向，减步数就掉质量；NCM 的步数等于层数（12 或 32，远小于 128 个 token），而且前几层只有 1 条、几条码，序列短、注意力矩阵小，单步成本跟着降。所以它的加速是「步数少 × 每步便宜」两个因子乘出来的，不是单纯把 token 塞进并行。论文把这条讲得很直白：既然每步成本不同，就该报墙钟时间而不是 NFE。消融里层数 4/8/16/32 逐级变好但边际递减，也印证层数就是可控的速度—质量旋钮。"},
-        {"t": "h", "text": "关键实验与数字"},
-        {"t": "p", "text": "无条件生成（表 8）：LM1B 上 NCM 12 步拿到 GPT-2-large 打分下的生成困惑度 93.05、unigram 熵 4.31，DUO 要 128 步才 97.30，MDLM 115.45，真实数据 53.51——所以质量只是「好过扩散基线」，离真数据还远。OpenWebText 上 32 步 83.12，而 FLM 1024 步是 62.23，论文解释 FLM 熵只有 5.21、低于数据的 5.44，靠牺牲多样性换低困惑度。"},
-        {"t": "p", "text": "条件任务：XSum 摘要用 88M 模型、8 步拿 ROUGE-L 28.0，超过 AURORA-LM 的 26.6（128 步）；加 MBR（minimum Bayes risk，多生成几个候选再挑跟其他候选最像的那个）到 29.6，也高过带 guidance 的 AURORA。WMT14 德英翻译 22.6 BLEU，仍低于同规模自回归的 25.2，加 MBR 才追平。"},
-        {"t": "p", "text": "数独最能说明粗到细的好处：25M 模型 12 步，简单/中等/难全解率 99.5 / 96.5 / 86.1，最强扩散基线 FMLM+ 16 步是 97.7 / 92.8 / 81.3，自回归只有 14.6 / 5.1 / 1.0。训练预算 LM1B 13.36B token 对 66B，OpenWebText 127B 对 500B 以上，论文自己说明这是 token 暴露量、不是 FLOPs。"},
-        {"t": "h", "text": "与已有工作的差别"},
-        {"t": "p", "text": "图像那边的 VAR 是同一思路，但文本要求精确还原，一个数字错数独就废了，所以分词器重建率被逼到 98.8%–100%，码本利用率 62%–90%。对少步采样与蒸馏一派，NCM 不蒸馏、不额外教师，用固定层级顺序换稳定性；对块自回归，它在层内真并行，不靠块内串行换 KV cache。消融里 block-diagonal attention 也压过 block-causal 与滑窗，困惑度 15.41 对 19.63、17.84，耗时 5.65 秒对 7.90、6.83 秒。"},
-        {"t": "h", "text": "局限与争议"},
-        {"t": "p", "text": "以下是我读出来的判断，不是作者原话。"},
-        {"t": "ul", "items": [
-          "31 倍只在 XSum 成立，而 XSum 目标长度只有 48 个 token，短目标天然利好多步并行；长文本的速度优势论文没给数。",
-          "主战场对比扩散基线，翻译上还没赢自回归，「替代逐 token 解码」在 100M 只是开了个头。",
-          "指标本身可疑：用 GPT-2-large 去给非自回归样本打困惑度，只说明「像不像真文本」，熵必须一起看，否则低困惑度可能只是模式塌缩。",
-          "附录那张逐层解码表暴露中间态不单调：第 8 层 BLEU 51.7，第 9 层掉到 38.9，最后才 77.8；粗层不是稳定先验，后面得能改前面的错。",
-          "结果都是单次运行、seed 42，没有方差。"
-        ]},
-        {"t": "h", "text": "怎么读"},
-        {"t": "p", "text": "前置四样：attention 与 FFN 各自干什么、自回归和掩码语言模型的区别、向量量化「查最近码本」这个直觉、BLEU 与 ROUGE 是什么。VQ 的 EMA 更新和 ELBO 推导可以先跳。"},
-        {"t": "p", "text": "顺序：先看博客那条逐层解码的交互图，建立「骨架先出、细节后补」的直觉，约 10 分钟；再读 §3.1–3.3，把残差量化和多尺度写清楚；然后直接看表 2、表 3、图 5；附录 I 的局限必读。总两小时够拿到主干。"},
-        {"t": "h", "text": "现在就能做的一件事"},
-        {"t": "callout", "text": "把仓库跑起来：clone https://github.com/HazyResearch/ncm ，按 README 下 hazyresearch/ncm-checkpoints 与 ncm-datasets，跑 python evaluate.py --config config/eval/xsum.yaml。重点不是分数，而是自己把步数从 8 调到 4 和 16，看质量怎么掉——做完这一步，你就亲手验证了「少步数掉质量」这条被反复引用的结论。"}
+        {
+          "t": "h",
+          "text": "为什么值得读"
+        },
+        {
+          "t": "p",
+          "text": "这篇动的不是某个模块，而是「语言模型只能一个字一个字往外吐」这个从 GPT-2 时代就没被真正推翻的假设。我们每天用的 LLM 都在按 token 顺序解码，非自回归这条线喊了很多年，多数工作停在「比自回归差一点但快一点」。Stanford Hazy Research 把图像里 VAR 的「下一尺度预测」搬进文本，在约一亿参数规模上把无条件生成、翻译、摘要、数独四类任务逐一跑完，还把代码、权重、分词后的数据全部放出来，作者自己也写了博客把设计取舍摊开讲。"
+        },
+        {
+          "t": "h",
+          "text": "作者本人怎么说"
+        },
+        {
+          "t": "quote",
+          "text": "However, DLMs still require many sampling steps, process the full sequence at each step, and often need many passes over the training data.",
+          "note": "动机定得很具体：扩散能并行，但步数多、每步都要算整条序列、还要反复过数据，这三条是这篇要打的靶子。"
+        },
+        {
+          "t": "quote",
+          "text": "Across a wide range of tasks (unconditional generation, translation, summarization, and reasoning), NCM achieves competitive or better quality than strong diffusion baselines while generating text 10–31× faster and seeing 4–5× fewer training tokens.",
+          "note": "博客 TL;DR 给了完整承诺，口径是「对比扩散基线」，不是「对比自回归」。"
+        },
+        {
+          "t": "quote",
+          "text": "Efficiency in the diffusion language modeling literature is often reported through the number of function evaluations (NFE), which overlooks potentially substantial differences in the cost per evaluation.",
+          "note": "NFE（function evaluation，前向调用次数）是扩散圈的老指标，但每步成本不同，所以他们改报单张 H100 的墙钟时间。"
+        },
+        {
+          "t": "quote",
+          "text": "each level has its own codebook, nested dropout encourages earlier levels to capture meaningful information without relying on later levels, and a token-level reconstruction objective promotes accurate text recovery.",
+          "note": "把图像那套搬到文本，他们自己点出改了三处：每层独立码本、nested dropout 逼前几层单独就有信息量、加 token 级重建目标。"
+        },
+        {
+          "t": "quote",
+          "text": "NCM fixes both the hierarchy depth K and the per-level lengths ℓk, so even short continuations traverse the full hierarchy. Our main experiments use generators of roughly 100M parameters, and our scaling study extends to 725M parameters on LM1B.",
+          "note": "局限是他们自己写在附录里的：层级深度和每层长度写死，写一句话也要走完全部层级；主实验 100M，规模只探到 725M 且只在 LM1B。"
+        },
+        {
+          "t": "h",
+          "text": "问题背景"
+        },
+        {
+          "t": "p",
+          "text": "自回归一步一个 token，KV cache 好用但顺序不可并行；扩散语言模型整条序列一起预测，可步数一少就掉质量，蒸馏成少步学生会牺牲多样性。作者走的第三条路是层级：先定骨架，再补细节，层数远小于 token 数。"
+        },
+        {
+          "t": "h",
+          "text": "方法核心"
+        },
+        {
+          "t": "p",
+          "text": "两阶段。第一阶段训多尺度残差 VQ-VAE（vector quantization，把连续向量换成码本里最近的离散码）：编码器给每个位置一个隐向量，第 k 层只量化前面各层留下的残差，层号越大码数越多，最后一层等于 token 长度；附录 A 给了 ELBO 推导，冻结分词器后只有生成项参与训练。"
+        },
+        {
+          "t": "p",
+          "text": "第二阶段冻结分词器，训一个普通 transformer 从累计重建预测第 k 层，层内所有码互相独立、一次并行出，block-diagonal attention 把同层遮住；训练时全部层一次前向算完交叉熵，并随机破坏一部分条件码（平均 0.5）逼模型会纠错。LM1B 配置是 12 层、每层码本 8192、层长从 1 条码线性涨到 128 条，生成器 12 个 block、宽 768、约 97M。"
+        },
+        {
+          "t": "h",
+          "text": "快是怎么来的"
+        },
+        {
+          "t": "p",
+          "text": "这是最值得学的一层。扩散每步都要对整条序列跑一次前向，减步数就掉质量；NCM 的步数等于层数（12 或 32，远小于 128 个 token），而且前几层只有 1 条、几条码，序列短、注意力矩阵小，单步成本跟着降。所以它的加速是「步数少 × 每步便宜」两个因子乘出来的，不是单纯把 token 塞进并行。论文把这条讲得很直白：既然每步成本不同，就该报墙钟时间而不是 NFE。消融里层数 4/8/16/32 逐级变好但边际递减，也印证层数就是可控的速度—质量旋钮。"
+        },
+        {
+          "t": "h",
+          "text": "关键实验与数字"
+        },
+        {
+          "t": "p",
+          "text": "无条件生成（表 8）：LM1B 上 NCM 12 步拿到 GPT-2-large 打分下的生成困惑度 93.05、unigram 熵 4.31，DUO 要 128 步才 97.30，MDLM 115.45，真实数据 53.51——所以质量只是「好过扩散基线」，离真数据还远。OpenWebText 上 32 步 83.12，而 FLM 1024 步是 62.23，论文解释 FLM 熵只有 5.21、低于数据的 5.44，靠牺牲多样性换低困惑度。"
+        },
+        {
+          "t": "p",
+          "text": "条件任务：XSum 摘要用 88M 模型、8 步拿 ROUGE-L 28.0，超过 AURORA-LM 的 26.6（128 步）；加 MBR（minimum Bayes risk，多生成几个候选再挑跟其他候选最像的那个）到 29.6，也高过带 guidance 的 AURORA。WMT14 德英翻译 22.6 BLEU，仍低于同规模自回归的 25.2，加 MBR 才追平。"
+        },
+        {
+          "t": "p",
+          "text": "数独最能说明粗到细的好处：25M 模型 12 步，简单/中等/难全解率 99.5 / 96.5 / 86.1，最强扩散基线 FMLM+ 16 步是 97.7 / 92.8 / 81.3，自回归只有 14.6 / 5.1 / 1.0。训练预算 LM1B 13.36B token 对 66B，OpenWebText 127B 对 500B 以上，论文自己说明这是 token 暴露量、不是 FLOPs。"
+        },
+        {
+          "t": "h",
+          "text": "与已有工作的差别"
+        },
+        {
+          "t": "p",
+          "text": "图像那边的 VAR 是同一思路，但文本要求精确还原，一个数字错数独就废了，所以分词器重建率被逼到 98.8%–100%，码本利用率 62%–90%。对少步采样与蒸馏一派，NCM 不蒸馏、不额外教师，用固定层级顺序换稳定性；对块自回归，它在层内真并行，不靠块内串行换 KV cache。消融里 block-diagonal attention 也压过 block-causal 与滑窗，困惑度 15.41 对 19.63、17.84，耗时 5.65 秒对 7.90、6.83 秒。"
+        },
+        {
+          "t": "h",
+          "text": "局限与争议"
+        },
+        {
+          "t": "p",
+          "text": "以下是我读出来的判断，不是作者原话。"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "31 倍只在 XSum 成立，而 XSum 目标长度只有 48 个 token，短目标天然利好多步并行；长文本的速度优势论文没给数。",
+            "主战场对比扩散基线，翻译上还没赢自回归，「替代逐 token 解码」在 100M 只是开了个头。",
+            "指标本身可疑：用 GPT-2-large 去给非自回归样本打困惑度，只说明「像不像真文本」，熵必须一起看，否则低困惑度可能只是模式塌缩。",
+            "附录那张逐层解码表暴露中间态不单调：第 8 层 BLEU 51.7，第 9 层掉到 38.9，最后才 77.8；粗层不是稳定先验，后面得能改前面的错。",
+            "结果都是单次运行、seed 42，没有方差。"
+          ]
+        },
+        {
+          "t": "h",
+          "text": "怎么读"
+        },
+        {
+          "t": "p",
+          "text": "前置四样：attention 与 FFN 各自干什么、自回归和掩码语言模型的区别、向量量化「查最近码本」这个直觉、BLEU 与 ROUGE 是什么。VQ 的 EMA 更新和 ELBO 推导可以先跳。"
+        },
+        {
+          "t": "p",
+          "text": "顺序：先看博客那条逐层解码的交互图，建立「骨架先出、细节后补」的直觉，约 10 分钟；再读 §3.1–3.3，把残差量化和多尺度写清楚；然后直接看表 2、表 3、图 5；附录 I 的局限必读。总两小时够拿到主干。"
+        },
+        {
+          "t": "h",
+          "text": "现在就能做的一件事"
+        },
+        {
+          "t": "callout",
+          "text": "把仓库跑起来：clone https://github.com/HazyResearch/ncm ，按 README 下 hazyresearch/ncm-checkpoints 与 ncm-datasets，跑 python evaluate.py --config config/eval/xsum.yaml。重点不是分数，而是自己把步数从 8 调到 4 和 16，看质量怎么掉——做完这一步，你就亲手验证了「少步数掉质量」这条被反复引用的结论。"
+        }
       ]
     },
     {
@@ -72,7 +173,11 @@
       "titleEn": "Language Models Need Sleep: Learning to Self-Modify and Consolidate Memories",
       "authors": "Google Research",
       "venue": "arXiv:2606.03979；作者官方博客 2026-10-27",
-      "tags": ["持续学习", "知识巩固", "MoE"],
+      "tags": [
+        "持续学习",
+        "知识巩固",
+        "MoE"
+      ],
       "readTime": "约 2 小时",
       "oneLine": "在「睡眠」期用低秩 MoE 专家扩容、反向蒸馏和自生成的「做梦」数据，把对话中学到的东西固化进权重；消融显示真正值钱的是「做梦」——SQuAD 无上下文 35.7 → 48.9，扩容与蒸馏合计只值 2.3 分。",
       "links": {
@@ -80,25 +185,67 @@
         "pdf": "assets/papers/Language-Models-Need-Sleep.pdf"
       },
       "body": [
-        {"t": "h", "text": "选读说明"},
-        {"t": "p", "text": "论文 v1 在六月首发，严格讲不算近三个月的新论文。选它是因为十月底有作者本人在官方博客做的一手解读，博客和正文可以对照阅读。"},
-        {"t": "h", "text": "它解决什么问题"},
-        {"t": "p", "text": "模型部署后如何在权重层面固化对话中学到的东西，而不是靠提示词硬撑。这是一个很具体的结构问题，不是又一个「上下文更长」的工程优化。"},
-        {"t": "h", "text": "机制"},
-        {"t": "p", "text": "把生命周期切成「清醒」和「睡眠」。睡眠期先解锁预分配的低秩 MoE 专家做扩容，再用 Knowledge Seeding 反向蒸馏（让小模型当老师、扩容后的大模型当学生），最后用自生成的「做梦」数据巩固。作者明确说这只是借神经科学的词，机制仍是固定架构加人工设定的训练规则。"},
-        {"t": "h", "text": "最值得一看的是消融结果"},
-        {"t": "p", "text": "SQuAD 无上下文从 31.9 到 33.4（仅微调），再到 35.7（巩固全套但关闭做梦），最后到 48.9。扩容、蒸馏、模仿奖励三样加起来只值 2.3 分，做梦一步值 13.2 分。博客用大半篇幅讲巩固，真正承担「记住新事实」这项成绩的是做梦，这层信息只有翻到论文才看得到。"},
-        {"t": "h", "text": "阅读时要保留的怀疑"},
-        {"t": "ul", "items": [
-          "没有代码和权重，复现门槛高。",
-          "表 2 至表 4 都是单点数字，没有种子方差；AIME-25 的 +0.9 在 average@16 下说明不了胜负。",
-          "算力只给相对倍数，没有 GPU 小时。",
-          "规模停在 8B，没有更大模型的趋势。"
-        ]},
-        {"t": "h", "text": "怎么读"},
-        {"t": "p", "text": "先看 §3.2 到 §3.4 三节机制，再跳到 §4.1 的 Table 3 看那条消融阶梯，最后回 §2 补 continuum memory hierarchy。博客 15 分钟，正文约 90 分钟，附录 B.2 和 B.5 各 10 分钟，两小时能拿到主干。"},
-        {"t": "h", "text": "现在就能做的一件事"},
-        {"t": "callout", "text": "把 Table 3 那五行数字抄下来算相邻差值，就能直观看到「做梦」这一步的分量；再对照图 6 的 BABILong 曲线，判断它赢在机制还是赢在训练协议。"}
+        {
+          "t": "h",
+          "text": "选读说明"
+        },
+        {
+          "t": "p",
+          "text": "论文 v1 在六月首发，严格讲不算近三个月的新论文。选它是因为十月底有作者本人在官方博客做的一手解读，博客和正文可以对照阅读。"
+        },
+        {
+          "t": "h",
+          "text": "它解决什么问题"
+        },
+        {
+          "t": "p",
+          "text": "模型部署后如何在权重层面固化对话中学到的东西，而不是靠提示词硬撑。这是一个很具体的结构问题，不是又一个「上下文更长」的工程优化。"
+        },
+        {
+          "t": "h",
+          "text": "机制"
+        },
+        {
+          "t": "p",
+          "text": "把生命周期切成「清醒」和「睡眠」。睡眠期先解锁预分配的低秩 MoE 专家做扩容，再用 Knowledge Seeding 反向蒸馏（让小模型当老师、扩容后的大模型当学生），最后用自生成的「做梦」数据巩固。作者明确说这只是借神经科学的词，机制仍是固定架构加人工设定的训练规则。"
+        },
+        {
+          "t": "h",
+          "text": "最值得一看的是消融结果"
+        },
+        {
+          "t": "p",
+          "text": "SQuAD 无上下文从 31.9 到 33.4（仅微调），再到 35.7（巩固全套但关闭做梦），最后到 48.9。扩容、蒸馏、模仿奖励三样加起来只值 2.3 分，做梦一步值 13.2 分。博客用大半篇幅讲巩固，真正承担「记住新事实」这项成绩的是做梦，这层信息只有翻到论文才看得到。"
+        },
+        {
+          "t": "h",
+          "text": "阅读时要保留的怀疑"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "没有代码和权重，复现门槛高。",
+            "表 2 至表 4 都是单点数字，没有种子方差；AIME-25 的 +0.9 在 average@16 下说明不了胜负。",
+            "算力只给相对倍数，没有 GPU 小时。",
+            "规模停在 8B，没有更大模型的趋势。"
+          ]
+        },
+        {
+          "t": "h",
+          "text": "怎么读"
+        },
+        {
+          "t": "p",
+          "text": "先看 §3.2 到 §3.4 三节机制，再跳到 §4.1 的 Table 3 看那条消融阶梯，最后回 §2 补 continuum memory hierarchy。博客 15 分钟，正文约 90 分钟，附录 B.2 和 B.5 各 10 分钟，两小时能拿到主干。"
+        },
+        {
+          "t": "h",
+          "text": "现在就能做的一件事"
+        },
+        {
+          "t": "callout",
+          "text": "把 Table 3 那五行数字抄下来算相邻差值，就能直观看到「做梦」这一步的分量；再对照图 6 的 BABILong 曲线，判断它赢在机制还是赢在训练协议。"
+        }
       ]
     },
     {
@@ -110,7 +257,11 @@
       "titleEn": "Recursive Self-Improvement through Multi-Agent Self-Supervision",
       "authors": "Hyunin Lee（UC Berkeley，工作完成于 Sakana AI 实习期间，通讯作者）、Jinglue Xu（Sakana AI）、Jeffrey Seely（Sakana AI）、Donghyun Lee（UC Berkeley）、Somayeh Sojoudi（UC Berkeley）、Matei Zaharia（UC Berkeley）、Yujin Tang（Sakana AI）",
       "venue": "arXiv:2610.12176（cs.AI），v1 2026-10-08，39 页预印本；作者另撰长博客（pub.sakana.ai/mass）与项目概览（sakana.ai/mass）",
-      "tags": ["递归自我改进", "多智能体", "自监督蒸馏"],
+      "tags": [
+        "递归自我改进",
+        "多智能体",
+        "自监督蒸馏"
+      ],
       "readTime": "约 2 小时",
       "oneLine": "把多智能体编排当成可优化的外挂，再把团队跑出的好轨迹蒸馏回同一个模型，两轮之后在四个开放式科研 benchmark 上，每输出一个 token 换来的得分涨到原来的 1.2 至 1.6 倍。",
       "links": {
@@ -119,41 +270,261 @@
         "code": "https://github.com/SakanaAI/mass"
       },
       "body": [
-        {"t": "h", "text": "为什么值得读"},
-        {"t": "p", "text": "这周这篇值得花两小时，因为它改动的是最敏感的一个假设：模型能不能自己教自己。Sakana AI 和 UC Berkeley 的团队让同一个 Qwen3.6-27B 分身成执行者、流程优化者、评审者三个角色，跑了两整轮自我进化。前置门槛不高，不必先懂 RLHF，只要知道 SFT 和多智能体怎么分工，就能跟上主线。全文 39 页预印本，v1 于 2026-10-08 提交到 arXiv，作者另外写了一篇长博客、开了项目页，代码也放了出来。"},
-        {"t": "h", "text": "作者本人怎么说"},
-        {"t": "quote", "text": "The model itself may then inevitably be the most capable supervisor available and need to figure out for itself how to improve.", "note": "开篇就把前提摆明：当真问题超出人类专家能可靠评估的范围，模型自己就成了最强的监督者。RSI（recursive self-improvement，递归自我改进）指的是评估成本逼出来的现实路径，而非科幻设定。"},
-        {"t": "quote", "text": "The central question is how to obtain useful self-supervision within this homogeneous loop.", "note": "同质回路指同一个模型既是被改进对象，又是优化器和评审者。全文要回答的就是这种闭环里自监督信号从哪来。"},
-        {"t": "quote", "text": "Our interpretation is that the strong evaluator may provide high-quality feedback, but the weak optimizer is not capable enough to digest it.", "note": "这是最反直觉的一条：只把评审者换成 GPT-5.5 帮助有限，把优化器也换掉才快很多，所以瓶颈在「消化反馈」的优化器一侧，不在打分的人。"},
-        {"t": "quote", "text": "strong iterations can be followed by sharp performance regressions", "note": "文本空间里搜索工作流没有学习率这个概念，一步走对了，下一步可能直接崩。"},
-        {"t": "quote", "text": "the LLM optimizer may need an equivalent of a learning-rate scheduler to stabilize the search in text space.", "note": "他们自己把「给文本搜索配一个学习率调度器」列为待解问题，没有给出成品解法。"},
-        {"t": "quote", "text": "In this sense, shared blind spots may be an Achilles' heel of recursive self-improvement.", "note": "同质回路的共同盲点会同时污染行为和纠错机制，这是他们主动写出来的安全担忧，不是外人硬加的。"},
-        {"t": "h", "text": "问题背景"},
-        {"t": "p", "text": "RSI 靠两条腿走路：评估和改进。开放科研任务没有自动判分，人类评估又慢又贵——论文举的例子是一次托卡马克等离子体研究可能要一亿两千万 CPU 小时。让模型自评则会共享同一套先验，容易把错误当进步放大，这也是过去 self-correction 类工作翻车的地方。作者的破局点不是换一个更强的裁判，而是换「组织方式」：借 Minsky 的 Society of Mind（心智社会，把智能看成许多简单个体协作的产物），把一个模型复制成一支有分工的队。"},
-        {"t": "h", "text": "方法核心"},
-        {"t": "p", "text": "内循环里，工作流被写成一段可编辑的文本 prompt，四个部件：role（子代理的角色）、instruction（具体任务）、contract（必须交回什么，含检查项）、hop（调用顺序）。优化器读评审器的成对反馈改这段文本，赢了就顶替当前 champion，本质是 elite size 为 1 的进化搜索，外面还套一层 structural guardrails（结构护栏）防止越改越乱。金融任务那个例子很能说明问题：数据子代理的交付契约里必须包含 no_future_leakage、train_end_before_val_start 这类布尔检查项，等于把「别用未来数据」这条研究常识写成下游代理能验证的字段。"},
-        {"t": "p", "text": "外循环把 champion 在每个任务上跑 18 次，当前模型自己两两比较、用 Bradley–Terry 排序，取前 15 条当训练、第 16 条做验证；训练时把 workflow 文本从 prompt 里删掉，逼它从任务本身学会怎么组织工作。规模很克制：LoRA rank 64、1,624 步、119 条轨迹、2,435 个训练窗口、17.2M 监督 token。"},
-        {"t": "h", "text": "关键实验与数字"},
-        {"t": "p", "text": "合成任务是 12 个科研编程任务（金融、机器人、制药各四个，由 GPT-5.5 生成），9 个训练 3 个测试，实际 8 个贡献训练数据。外部裁判用 GPT-5.5 和 Claude Opus 4.8，各跑三个种子、六次判断，全程不参与训练。训练任务上第一轮对基座胜率 65.6%，第二轮 82.5%；测试任务 53.9% 到 69.9%；第二轮对第一轮 60.8%。"},
-        {"t": "p", "text": "公开 benchmark：ScienceAgentBench 从 28.8 到 31.7，MLR-Bench 1.58 到 2.40，AstaBench 0.053 到 0.067，DSBench 0.473 到 0.482。评审者自身也在变准：与外部强模型判断的一致率从 0.73 升到 0.91、0.93。"},
-        {"t": "p", "text": "数据效率这条最有意思：多智能体轨迹训出的学生用 28.82M token 拿到 68.3%，单智能体学生用 42M 才 64.0%，省 31.4% 的 token；代价是多智能体一次跑出的 token 约为单智能体的 2.4 倍。行为内化也能量化：不给 workflow、只给任务，委派行为从 1/110 升到 48/110、87/110，代码交接从 1/110 升到 42/110、83/110。"},
-        {"t": "h", "text": "与已有工作的差别"},
-        {"t": "p", "text": "Self-Rewarding LM、SiriuS、Multi-Agent Evolve 也在自评或多智能体轨迹上做文章；ADAS、AFlow、GPTSwarm 优化 agent 图但不动权重；SIA、HASE 需要独立 verifier 或任务奖励。MASS 的区别是把「编排」和「权重」放进同一个循环交替升级，而且三个角色始终是同一个模型，没有任何外部强模型介入。"},
-        {"t": "h", "text": "局限与争议"},
-        {"t": "p", "text": "以下是我的判断，不是作者原话。"},
-        {"t": "ul", "items": [
-          "样本规模：合成任务由 GPT-5.5 生成，只有 8 个任务进训练，样本小到结论容易被单个任务的特性带偏。",
-          "裁判性质：外部裁判仍是 LLM，「更好」只是更强模型的偏好，不是客观正确，而论文把它当作主要证据。",
-          "算力开销：token 开销的统计不含搜索、18 次采样与评估的成本，脚注自己写明，所以「省 token」不等于省算力。",
-          "泛化范围：只有一个基座、一个 harness（qwen-code 0.20.0）、两个 cycle；Terminal-Bench 2.0 只有基座的 0.96 倍、SWE-bench Verified 0.94 倍（绝对值 37.5 到 35.2、62.6 到 61.1），说明能力在向科研型任务窄化。",
-          "风险披露：论文没有单列 Limitations 小节，风险主要写在博客与结论里，shared blind spots 那条共同盲点被他们自己列为 Achilles' heel。",
-          "数字对不上：仓库 README 的 MLR-Bench 写的是 1.71 到 2.25，与论文图表的 1.58 到 2.40 不一致，引用以论文为准。"
-        ]},
-        {"t": "h", "text": "怎么读"},
-        {"t": "p", "text": "前置三样：SFT 与 LoRA 大致在做什么、orchestrator 与 subagent 的调用关系、成对比较与胜率怎么读。"},
-        {"t": "p", "text": "顺序：先读博客（约 16 分钟）建立两个循环的直觉；再读第 3 节和 Algorithm 1 到 3，把内循环外循环对上；然后看图 3 与表 1；第 5.1 节的图 7、图 8 讲瓶颈和不稳定，值得细看；最后读结论，附录留到需要复现时再翻。两小时够拿到主干。"},
-        {"t": "h", "text": "现在就能做的一件事"},
-        {"t": "callout", "text": "先只读博客里讲两个循环的那部分（https://pub.sakana.ai/mass/ ，约 16 分钟），再打开仓库 https://github.com/SakanaAI/mass 找到那段 workflow 文本，确认自己能把 role / instruction / contract / hop 四个字段和论文对上；重点看金融任务里的 no_future_leakage、train_end_before_val_start 是怎么写成检查项的——做完这一步，你就抓住了全文最可迁移的设计。"}
+        {
+          "t": "h",
+          "text": "为什么值得读"
+        },
+        {
+          "t": "p",
+          "text": "这周这篇值得花两小时，因为它改动的是最敏感的一个假设：模型能不能自己教自己。Sakana AI 和 UC Berkeley 的团队让同一个 Qwen3.6-27B 分身成执行者、流程优化者、评审者三个角色，跑了两整轮自我进化。前置门槛不高，不必先懂 RLHF，只要知道 SFT 和多智能体怎么分工，就能跟上主线。全文 39 页预印本，v1 于 2026-10-08 提交到 arXiv，作者另外写了一篇长博客、开了项目页，代码也放了出来。"
+        },
+        {
+          "t": "h",
+          "text": "作者本人怎么说"
+        },
+        {
+          "t": "quote",
+          "text": "The model itself may then inevitably be the most capable supervisor available and need to figure out for itself how to improve.",
+          "note": "开篇就把前提摆明：当真问题超出人类专家能可靠评估的范围，模型自己就成了最强的监督者。RSI（recursive self-improvement，递归自我改进）指的是评估成本逼出来的现实路径，而非科幻设定。"
+        },
+        {
+          "t": "quote",
+          "text": "The central question is how to obtain useful self-supervision within this homogeneous loop.",
+          "note": "同质回路指同一个模型既是被改进对象，又是优化器和评审者。全文要回答的就是这种闭环里自监督信号从哪来。"
+        },
+        {
+          "t": "quote",
+          "text": "Our interpretation is that the strong evaluator may provide high-quality feedback, but the weak optimizer is not capable enough to digest it.",
+          "note": "这是最反直觉的一条：只把评审者换成 GPT-5.5 帮助有限，把优化器也换掉才快很多，所以瓶颈在「消化反馈」的优化器一侧，不在打分的人。"
+        },
+        {
+          "t": "quote",
+          "text": "strong iterations can be followed by sharp performance regressions",
+          "note": "文本空间里搜索工作流没有学习率这个概念，一步走对了，下一步可能直接崩。"
+        },
+        {
+          "t": "quote",
+          "text": "the LLM optimizer may need an equivalent of a learning-rate scheduler to stabilize the search in text space.",
+          "note": "他们自己把「给文本搜索配一个学习率调度器」列为待解问题，没有给出成品解法。"
+        },
+        {
+          "t": "quote",
+          "text": "In this sense, shared blind spots may be an Achilles' heel of recursive self-improvement.",
+          "note": "同质回路的共同盲点会同时污染行为和纠错机制，这是他们主动写出来的安全担忧，不是外人硬加的。"
+        },
+        {
+          "t": "h",
+          "text": "问题背景"
+        },
+        {
+          "t": "p",
+          "text": "RSI 靠两条腿走路：评估和改进。开放科研任务没有自动判分，人类评估又慢又贵——论文举的例子是一次托卡马克等离子体研究可能要一亿两千万 CPU 小时。让模型自评则会共享同一套先验，容易把错误当进步放大，这也是过去 self-correction 类工作翻车的地方。作者的破局点不是换一个更强的裁判，而是换「组织方式」：借 Minsky 的 Society of Mind（心智社会，把智能看成许多简单个体协作的产物），把一个模型复制成一支有分工的队。"
+        },
+        {
+          "t": "h",
+          "text": "方法核心"
+        },
+        {
+          "t": "p",
+          "text": "内循环里，工作流被写成一段可编辑的文本 prompt，四个部件：role（子代理的角色）、instruction（具体任务）、contract（必须交回什么，含检查项）、hop（调用顺序）。优化器读评审器的成对反馈改这段文本，赢了就顶替当前 champion，本质是 elite size 为 1 的进化搜索，外面还套一层 structural guardrails（结构护栏）防止越改越乱。金融任务那个例子很能说明问题：数据子代理的交付契约里必须包含 no_future_leakage、train_end_before_val_start 这类布尔检查项，等于把「别用未来数据」这条研究常识写成下游代理能验证的字段。"
+        },
+        {
+          "t": "p",
+          "text": "外循环把 champion 在每个任务上跑 18 次，当前模型自己两两比较、用 Bradley–Terry 排序，取前 15 条当训练、第 16 条做验证；训练时把 workflow 文本从 prompt 里删掉，逼它从任务本身学会怎么组织工作。规模很克制：LoRA rank 64、1,624 步、119 条轨迹、2,435 个训练窗口、17.2M 监督 token。"
+        },
+        {
+          "t": "h",
+          "text": "关键实验与数字"
+        },
+        {
+          "t": "p",
+          "text": "合成任务是 12 个科研编程任务（金融、机器人、制药各四个，由 GPT-5.5 生成），9 个训练 3 个测试，实际 8 个贡献训练数据。外部裁判用 GPT-5.5 和 Claude Opus 4.8，各跑三个种子、六次判断，全程不参与训练。训练任务上第一轮对基座胜率 65.6%，第二轮 82.5%；测试任务 53.9% 到 69.9%；第二轮对第一轮 60.8%。"
+        },
+        {
+          "t": "p",
+          "text": "公开 benchmark：ScienceAgentBench 从 28.8 到 31.7，MLR-Bench 1.58 到 2.40，AstaBench 0.053 到 0.067，DSBench 0.473 到 0.482。评审者自身也在变准：与外部强模型判断的一致率从 0.73 升到 0.91、0.93。"
+        },
+        {
+          "t": "p",
+          "text": "数据效率这条最有意思：多智能体轨迹训出的学生用 28.82M token 拿到 68.3%，单智能体学生用 42M 才 64.0%，省 31.4% 的 token；代价是多智能体一次跑出的 token 约为单智能体的 2.4 倍。行为内化也能量化：不给 workflow、只给任务，委派行为从 1/110 升到 48/110、87/110，代码交接从 1/110 升到 42/110、83/110。"
+        },
+        {
+          "t": "h",
+          "text": "与已有工作的差别"
+        },
+        {
+          "t": "p",
+          "text": "Self-Rewarding LM、SiriuS、Multi-Agent Evolve 也在自评或多智能体轨迹上做文章；ADAS、AFlow、GPTSwarm 优化 agent 图但不动权重；SIA、HASE 需要独立 verifier 或任务奖励。MASS 的区别是把「编排」和「权重」放进同一个循环交替升级，而且三个角色始终是同一个模型，没有任何外部强模型介入。"
+        },
+        {
+          "t": "h",
+          "text": "局限与争议"
+        },
+        {
+          "t": "p",
+          "text": "以下是我的判断，不是作者原话。"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "样本规模：合成任务由 GPT-5.5 生成，只有 8 个任务进训练，样本小到结论容易被单个任务的特性带偏。",
+            "裁判性质：外部裁判仍是 LLM，「更好」只是更强模型的偏好，不是客观正确，而论文把它当作主要证据。",
+            "算力开销：token 开销的统计不含搜索、18 次采样与评估的成本，脚注自己写明，所以「省 token」不等于省算力。",
+            "泛化范围：只有一个基座、一个 harness（qwen-code 0.20.0）、两个 cycle；Terminal-Bench 2.0 只有基座的 0.96 倍、SWE-bench Verified 0.94 倍（绝对值 37.5 到 35.2、62.6 到 61.1），说明能力在向科研型任务窄化。",
+            "风险披露：论文没有单列 Limitations 小节，风险主要写在博客与结论里，shared blind spots 那条共同盲点被他们自己列为 Achilles' heel。",
+            "数字对不上：仓库 README 的 MLR-Bench 写的是 1.71 到 2.25，与论文图表的 1.58 到 2.40 不一致，引用以论文为准。"
+          ]
+        },
+        {
+          "t": "h",
+          "text": "怎么读"
+        },
+        {
+          "t": "p",
+          "text": "前置三样：SFT 与 LoRA 大致在做什么、orchestrator 与 subagent 的调用关系、成对比较与胜率怎么读。"
+        },
+        {
+          "t": "p",
+          "text": "顺序：先读博客（约 16 分钟）建立两个循环的直觉；再读第 3 节和 Algorithm 1 到 3，把内循环外循环对上；然后看图 3 与表 1；第 5.1 节的图 7、图 8 讲瓶颈和不稳定，值得细看；最后读结论，附录留到需要复现时再翻。两小时够拿到主干。"
+        },
+        {
+          "t": "h",
+          "text": "现在就能做的一件事"
+        },
+        {
+          "t": "callout",
+          "text": "先只读博客里讲两个循环的那部分（https://pub.sakana.ai/mass/ ，约 16 分钟），再打开仓库 https://github.com/SakanaAI/mass 找到那段 workflow 文本，确认自己能把 role / instruction / contract / hop 四个字段和论文对上；重点看金融任务里的 no_future_leakage、train_end_before_val_start 是怎么写成检查项的——做完这一步，你就抓住了全文最可迁移的设计。"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-usl",
+      "date": "2026-12-14",
+      "month": "2026-12",
+      "direction": "训练方法",
+      "titleZh": "通用缩放律：任意时刻、任意规模的训练轨迹预测",
+      "titleEn": "Universal scaling law",
+      "authors": "Zhiqi Bu、Junlin Han、Zeyuan Allen-Zhu、Ashok Cutkosky、Aaron Defazio、Mike Lewis、Lin Xiao（署名单位统一为 FAIR, Meta Superintelligence Labs；通讯作者 zhiqibu@meta.com）",
+      "venue": "arXiv:2611.35517（cs.LG，交叉 cs.CL），v1 2026-11-26，52 页预印本；无作者博客、无代码仓库",
+      "tags": [
+        "scaling law",
+        "scaling collapse",
+        "凸优化",
+        "1/√T 超参缩放"
+      ],
+      "readTime": "约 3 小时",
+      "oneLine": "把终点 scaling law 当作 x=1 的切片，用闭式轨迹 Φ(x) 加训练进度偏移补上中间每个时刻，再用 1/√T 的超参缩放保住塌缩；loss、评测指标、参数范数的整条曲线都能从几个小模型外推，2.8T 参数模型上 130 倍算力外推平均误差 0.34%。",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.35517",
+        "pdf": "assets/papers/Universal-scaling-law.pdf"
+      },
+      "body": [
+        {
+          "t": "h",
+          "text": "为什么值得读"
+        },
+        {
+          "t": "p",
+          "text": "以前的 scaling law 只回答训练结束时 loss 会是多少，这篇回答任意时刻、任意规模的整条曲线长什么样，还把超参怎么随规模缩放给定死了。验证跨度是 130 倍算力、终点顶到一个 2.8 万亿参数模型，平均误差 0.34%。对一个想弄明白「预训练能不能被预测」的大一学生，这是目前最干净的一份答案。说明一句：这期没找到作者本人写的博客或长文解读（arXiv 页面没有项目页和代码链接，作者个人主页与 Meta AI 博客也没有对应文章），所以下面只用论文正文与官方摘要，我的判断会单独标出。"
+        },
+        {
+          "t": "h",
+          "text": "作者自己的关键表述（原文）"
+        },
+        {
+          "t": "quote",
+          "text": "Scaling laws are the bedrock for foundation model training, yet standard scaling laws are largely restricted to evaluating cross-entropy loss at terminal checkpoints – leaving the continuous dynamics of general observables under-explored.",
+          "note": "摘要开篇：scaling law 是基础模型训练的基石，但标准做法只评估终点检查点上的交叉熵，一般观测量在训练过程中的连续动态基本没被研究过。洞就在这里。"
+        },
+        {
+          "t": "quote",
+          "text": "Thus, the end-point law is the x = 1 slice of our universal scaling law, and every fixed-x slice yields an intermediate-point scaling law with the same compute exponent β.",
+          "note": "§1.1。终点律只是通用律在 x=1 处的切片，每个固定 x 的切片都是同指数 β 的中间点 scaling law。不是另起一套公式，而是把旧公式装进去。"
+        },
+        {
+          "t": "quote",
+          "text": "under λ = λref/√T, ηt = s(t/T) · ηref/√T ... ELT,N(T) − LN = O(1/√T)",
+          "note": "§2.1 定理 1：学习率与 weight decay 都按 1/√T 缩放时，凸情形仍是 O(1/√T) 收敛。它给的是「超参怎么缩放才能保住塌缩」的判据，不是试出来的经验值。"
+        },
+        {
+          "t": "quote",
+          "text": "Importantly, scaling collapse is refined from an empirical statement that a universal trajectory exists to an explicit characterization of the trajectory, whose shape strongly depends on the shape of learning rate schedule.",
+          "note": "§2.3。塌缩从「存在一条通用曲线」升级成对曲线的显式刻画，曲线形状强烈依赖 learning rate schedule 的形状，cosine、WSD、linear 的差别被写进了公式。"
+        },
+        {
+          "t": "quote",
+          "text": "In Figure 11, our forecast extrapolates about 130× in compute: the relative deviation from the held-out checkpoints is at most 0.68% and on average 0.34%, and the final loss is within 0.3%.",
+          "note": "§7.1。算力外推约 130 倍，与留出检查点的相对偏差最大 0.68%、平均 0.34%，终点 loss 差在 0.3% 以内。全文最硬的一个数。"
+        },
+        {
+          "t": "h",
+          "text": "问题背景"
+        },
+        {
+          "t": "p",
+          "text": "终点律（Kaplan、Hoffmann 那条线）给绝对位置：loss 减去不可约损失，等于 α 乘算力的 β 次方。scaling collapse 给相对形状：不同规模的 loss 曲线归一化之后能叠到一条通用轨迹上。轨迹 scaling 想扩到中间时刻，但基本只管 loss。三样东西各说一半，谁也没把「任意时刻、任意规模、多种观测量」接起来。这篇的拼法是：终点律管绝对刻度，塌缩管相对形状，两者相乘就把终点预测变成整条轨迹的绝对预测。"
+        },
+        {
+          "t": "h",
+          "text": "方法核心"
+        },
+        {
+          "t": "p",
+          "text": "三根支柱。第一根是终点律，式(1.2)：L − L* = α(6BNT)^β，N 是模型规模，T 是迭代数，B 是每步 token 数。第二根是塌缩，式(2.2)：把训练进度按 t(x) = Toffset + x(T − Toffset) 重排，loss 减去 Loffset 再除以终点值，不同规模的曲线就叠成同一条 Φ(x)。Toffset 专门救前段的 burn-in：训练刚开始那段曲线本来不听话，凸分析说那正是凸性质还没显现的时期。第三根是凸优化，式(1.5) 把任意迭代的 loss 写成系数 D、G 与学习率序列的显式函数，由此得到两件事：Φ(x) 有闭式参数化（式 2.5，靠 A、R、Q 三个系数加 schedule 函数 s(x)），学习率与 weight decay 要按 1/√T 缩放、同时保持 ηλT 这个时间尺度不变，cosine、WSD、linear 合格，constant 不合格。"
+        },
+        {
+          "t": "p",
+          "text": "合并起来就是式(1.1)：scaling law + scaling collapse = universal scaling law，显式形式是 L(xT) ≈ (1 − Φ(x))·Loffset + Φ(x)·(L* + αC^β)。要估的是 5 个标量（α、β、Toffset、Loffset、L*）加 1 个函数 Φ；估法是把所有规模的中间检查点一起丢进最小二乘（式 3.2），β 做一维搜索，L* 与 α 在给定 β 下闭式解。这也是它比老方法省样本的原因：不是只用终点，而是整条曲线共同约束系数。"
+        },
+        {
+          "t": "h",
+          "text": "关键实验与数字"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "7B 预测：只用 1.18B 到 4.16B 的小模型拟合，7B 整条 loss 轨迹相对误差 <0.5%。对照组很说明问题：不做偏移、不拟合轨迹的老做法（Loffset = L*、Toffset = 0），平均误差从 0.16% 涨到 1.06%；只拟合 Loffset 的是 0.71%。",
+            "万亿级外推：MAI-Base-2（2.8T 总参、80B 激活、50T token、TPP 625）只提供 95 个检查点里的前 3 个（训练 23% 之前），外推 130 倍算力，平均偏差 0.34%、最大 0.68%、终点 0.3%。顺带一个细节：它的学习率按 T^−0.573 缩放，不是严格的 −0.5，说明 recipe 有一点容差。",
+            "覆盖面：优化器 AdamW 与 Muon-NSGD；架构 Qwen3-MoE（含 weight tying 与否）、LLaMA-3 dense、Transfusion；aspect ratio 32 到 320；TPP 的 total / body / active 三种定义；文本与图像原生多模态（1.5B 到 8B，最大 14B 总参 MMLM）；20 多个视觉与语言指标。LAMBADA perplexity、HellaSwag accuracy、C4、DPG、GenEval、FID 都在塌缩范围内。",
+            "公开数据上更粗：DataDecide 的 25 个数据集 × 10 个规模（10M 到 1B）× 11 个验证集，共 2750 条轨迹，终点律 R² 在 0.9952 到 0.9997，相对偏差平均 0.31% 到 1.32%，最大 3.49% 到 6.87%。精度不是恒定的，这个区间就是它的现实边界。",
+            "参数范数也能预测：用初始化感知的变换，把范数相对初始值的比值按同一套 Φ(x) 归一化，模型级、模块级（embedding、输出层）都成立。"
+          ]
+        },
+        {
+          "t": "h",
+          "text": "与已有工作的差别"
+        },
+        {
+          "t": "p",
+          "text": "相对 Qiu 等 2025 与 Bergsma 等 2025 的塌缩工作：那两篇把 collapse 当经验现象，TPP 只按 total 算，只做 loss，超参时间尺度固定或干脆不用 weight decay；这篇把范围扩到 Muon、三种 TPP、评测指标与参数范数，并且 Loffset 与 Toffset 两个偏移都拟合，Φ 有闭式解。相对经典 scaling law：多出时间这一维，且所有检查点一起约束系数，样本效率更高，终点预测仍是它的一个特例。相对 trajectory scaling 那条线：那边基本只预测 loss，这边把离散指标（HellaSwag 先取 logit、再做 sigmoid）和范数也纳进来。"
+        },
+        {
+          "t": "h",
+          "text": "局限与争议（我的判断，不是作者写的）"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "凸主导（convex dominance）本身是经验近似，论文没有给深网下的误差界；定理 1 依赖凸性、梯度有界、参数有界三个假设。真正站得住的是实验，不是证明。",
+            "方法吃「干净 ladder」：固定 TPP、固定 aspect ratio、学习率与 weight decay 严格按 1/√T、schedule 形状固定。真实团队超参不守这套规矩时塌缩会退化，第 4 节的 Table 1 也把这一点写成前提而不是结论。",
+            "Toffset 是拟合出来的量（图 1 是 266、图 4 是 372、图 11 是 676），每个 family 不一样。它更像一个有效的补丁，论文没有从理论把它推出来。",
+            "指标与范数比 loss 难预测，DataDecide 上最大 6.87% 的偏差就是提醒；精度还依赖终点律本身准不准，2.8T 那一段用的就是微软 AI 自己给的 L(C) = 0.696 + 0.428(C/10^22)^−0.177。",
+            "没有代码、没有项目页，复现得自己照 Appendix A 的 recipe 把式(2.1)到(2.5) 实现一遍。",
+            "论文没有单列 Limitations 小节，风险要读者自己从实验设置里读出来。"
+          ]
+        },
+        {
+          "t": "h",
+          "text": "怎么读"
+        },
+        {
+          "t": "p",
+          "text": "前置知识：交叉熵与 perplexity、SGD 与 AdamW 的更新式、幂律拟合（log-log 下一条直线）、一点凸优化（强凸、O(1/√T) 收敛率）。Muon 不必先学，知道它是另一个优化器就行。全程约 3 小时，别从头读到尾：§1 加式(1.1)(1.2) 二十分钟，先抓住「终点律 + 塌缩 = 通用律」这个拼法；§2.2 到 2.3 加图 1、图 2 一小时，图 1 四列是 (ηref, λref) = 0.5、1、2、5，重点对照中间行（带 Toffset）与底行（Toffset = 0）；§3.2 加图 4 半小时，看 5 个标量怎么联合估；§7.1 加图 11 半小时，看 130 倍外推怎么画、只用了前 3 个检查点；Appendix A 的 recipe 表当手册存着，Appendix B 的证明第一遍跳过。"
+        },
+        {
+          "t": "callout",
+          "text": "立刻能做的一件事：打开 PDF 第 4 页的图 1，把中间那行（拟合了 Toffset）和底行（Toffset = 0）对照着看，再拿你自己任何一个训练脚本的 loss log（课程作业的 MNIST 也行），按式(2.1)(2.2) 换成归一化坐标，只调 Toffset 一个数，看不同 learning rate 的曲线能不能塌成一条。半小时内你会对 training-progress offset 有手感，比读十遍公式强。"
+        }
       ]
     }
   ]
