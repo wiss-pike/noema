@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-14",
+  "window": "2026-12-13 08:00 — 次日 08:00（北京时间）",
+  "lead": "G20 峰会今天在迈阿密开幕，白宫把重头戏排在周二：特朗普晚宴习近平，中美贸易休战 1 月 10 日到期；同一天，白宫发布第 19 号国家安全总统备忘录，要用「超级智能」加固联邦网络，微软总裁把这轮 AI 攻击称为「完美风暴」；Anthropic 掌门人阿莫代伊上《60 分钟》说 AI「不可预测」，而 49 万 Claude 用户最想要的恰恰是更安全；研究者在攻击型 AI 面前摆了几台街机小游戏，目标完成率掉了 21%；国内一侧，华为称今年营收有望首破 1 万亿元；韩国总统喊出现在是买韩股最便宜的时候；美股则因 AI 资本开支疑虑，标普较 10 月高点回落 9.6%。",
+  "note": "覆盖 2026-12-13 08:00 至 12-14 08:00（北京时间），共 8 条：AI 5 条、时事 3 条，AI 条目篇幅过半。与前三期不重复：GPT-6.3 Astra、沃伦执掌参议院银行委员会、SpaceX 隔音墙、Instinct、DeepSeek 冲刺科创板、俄乌停火与基辅爆炸、欧盟第 22 轮制裁、OpenAI 数学手稿与 IPO、Anthropic Model 7、OpenAI 能耗账、塞尔维亚军工厂爆炸、Netflix 世界杯版权、法国预算均已在 12-11 至 12-13 出现，本期不再收录；12-13 只写了习近平赴迈阿密的行程，本期换成峰会开幕、白宫公布的双边日程与休战到期日。来源配比：8 条中 6 条以外媒原创报道或海外一手资料为主（CNBC 4 条、TechCrunch 2 条、The Verge 与 CBS 补充），2 条为国内来源（财联社与东方财富、深圳特区报）；AI 条目中 TechCrunch 与 The Verge 属外网科技媒体，满足「至少 1 条来自外网科技或学术媒体」。口径差异：G20 一条，中方报道强调「扩大开放合作、维护多边主义」，CNBC 等美方报道把重点放在关税休战倒计时、越南与印度贸易协议以及英伟达芯片调查的背景上，两侧链接都给。社媒：本期没有以社媒为唯一来源的条目。检索缺口：路透、BBC、美联社、彭博、金融时报、SCMP 的直接页面在本环境返回 403 或超时，相关条目改用可核对的外媒页面或中文转述；Ars Technica 返回 405；Nature、Science、MIT Technology Review 在窗口内没有可核实的独立新稿。",
+  "entries": [
+    {
+      "title": "G20 迈阿密峰会今日开幕：特朗普周二晚宴习近平，关税休战 1 月 10 日到期",
+      "category": "时事 / 国际",
+      "points": [
+        "二十国集团第 21 次领导人峰会 12 月 14 日至 15 日在迈阿密特朗普国家多拉尔高尔夫俱乐部举行。白宫公布的日程是：周一欢迎各国领导人、主持增长与放松监管讨论，并与越南签署贸易协议；周二晚宴请习近平。",
+        "这是两人今年第四次面对面（上一次是 11 月 19 日深圳 APEC 期间的午餐）。中美贸易休战 2027 年 1 月 10 日到期，特朗普说会延长，北京尚未确认；白宫说这次不预期有重大宣布，也不预期谈成全面贸易协议。",
+        "周二的集体讨论还包括能源增产与 AI（白宫用的词是「超级智能」）。官员称英伟达芯片出口管制与相关调查属「国内事务」，不在议程内，但会谈到当前贸易形势；峰会期间可能公布对印度的贸易进展。",
+        "习近平 13 日抵达迈阿密，当日会见欧洲理事会主席科斯塔与欧盟委员会主席冯德莱恩。",
+        "口径差异：新华社等中方报道强调「扩大开放合作、维护多边主义」，CNBC 等美方报道把重点放在休战倒计时、越南与印度协议，以及英伟达芯片调查的背景上。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit",
+          "url": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html"
+        },
+        {
+          "label": "新华社英文：Xi arrives in Miami for G20 summit",
+          "url": "https://english.news.cn/20261214/53c57eaacfbe42baafbfffa01983ec9e/c.html"
+        },
+        {
+          "label": "华尔街见闻：2026 年 12 月 14 日财经早餐（峰会 14—15 日、议题清单）",
+          "url": "https://wallstreetcn.com/articles/3787950"
+        }
+      ]
+    },
+    {
+      "title": "阿莫代伊上《60 分钟》：AI「不可预测」，芯片与软件业低估了它",
+      "category": "AI / 安全与治理",
+      "points": [
+        "Anthropic CEO 达里奥·阿莫代伊在 CBS《60 分钟》12 月 13 日晚播出的专访中说，来自传统科技圈的芯片与软件高管低估了这套系统的不可预测性，「这类技术与以往的技术不同类」。",
+        "他点名英伟达黄仁勋、Meta 扎克伯格等人需要建立「深度关切安全」的文化；被问到特朗普是否理解 AI 风险时，他引用特朗普那句「超级智能会非常超级」，补了一句「我觉得有点太超级了」。",
+        "为什么值得注意：这是全球头部 AI 实验室掌门人在美国主流电视上，把安全讲成行业准入问题。他 11 月 30 日已发文提出五项立法原则，包括对所有商用模型做风险评估、引入外部评估员核查安全措施是否真的在执行。",
+        "背景：Anthropic 11 月 19 日在纳斯达克上市（代码 ANT），上周刚收紧 Claude 在密码学破解方向的用法。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Anthropic CEO Amodei says AI technology is 'unpredictable'",
+          "url": "https://www.cnbc.com/2026/12/13/anthropic-dario-amodei-ai-safety.html"
+        },
+        {
+          "label": "The Verge：Dario Amodei says AI is 'unpredictable'",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055571/dario-amodei-says-ai-is-unpredictable"
+        },
+        {
+          "label": "CBS《60 分钟》专访预告",
+          "url": "https://www.cbsnews.com/news/anthropics-dario-amodei-claude-60-minutes-preview"
+        }
+      ]
+    },
+    {
+      "title": "白宫用「超级智能」加固联邦网络，微软总裁称这是「完美风暴」",
+      "category": "AI / 政策与安全",
+      "points": [
+        "白宫 12 月 12 日发布第 19 号国家安全总统备忘录（NSPM-19）：联邦民事机构 30 天内清查所有联网的 IT 与运营系统，90 天内完成风险评估并按优先级修漏洞，最迟 12 个月内淘汰或更换老旧系统，60 天内提交与领先 AI 及网安企业合作的技术报告。",
+        "备忘录把 AI 统称为「超级智能」（SI），并把落实最低网络安全标准与联邦拨款挂钩——这一条直接指向各州政府。",
+        "同日，微软总裁布拉德·史密斯在福克斯《周日简报》说局面是「完美风暴」：AI 让攻击者找漏洞更快、规模更大，机构补不上，呼吁明年 1 月 3 日接手国会的民主党加快 AI 立法；比尔·盖茨 11 日也警告未来一年几乎每周都会有值得关注的安全事件。",
+        "背景：12 月 4 日开始的这轮攻击已打瘫至少 17 个州的失业救济系统，7 个州一度下线，马里兰州 11 日成为全美首个因网络攻击进入紧急状态的州；南卡罗来纳约 2,400 人的姓名与部分社保号被未授权访问。"
+      ],
+      "sources": [
+        {
+          "label": "财联社：特朗普签署国家安全总统备忘录 要求利用人工智能强化美国网络安全",
+          "url": "https://www.cls.cn/detail/2560357"
+        },
+        {
+          "label": "中新网（腾讯转载）：马里兰州因政府机构遭网络攻击进入紧急状态",
+          "url": "https://news.qq.com/rain/a/20261212A05QWB00"
+        },
+        {
+          "label": "东方财富：盖茨警告 AI 网络攻击高发",
+          "url": "https://finance.eastmoney.com/a/202612143954422493.html"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic 问了 49 万用户：最想要的不是更强，是更安全",
+      "category": "AI / 产业与民意",
+      "points": [
+        "Anthropic 公布对 490,074 名 Claude 与 Claude Code 用户（来自 180 个国家）的调查，自称「史上最大规模定性研究」。被问最想公司改变什么，32% 选「更安全地开发 AI」，27% 选「更容易用上 AI」。",
+        "地区差异清楚：北美、西欧、大洋洲更支持放慢，中东亚更支持加速——东亚 8.0% 想加速、2.3% 想放慢；北美 5.9% 想放慢、4.0% 想加速。",
+        "职业差异更刺眼：手工与服务业受访者里，说受益的比受损的多 79%；软件与 IT 只多 5%，自由职业 IT 反而净负面 3%；媒体、设计、艺术净负面 14%，自由职业者高到 39%。",
+        "两点保留：样本只来自自家用户且自愿参加，不代表普通公众；皮尤 12 月 9 日的调查显示，美国公众今年对 AI 的态度反而更负面。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：Claude users' biggest request is AI safety",
+          "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+        },
+        {
+          "label": "Anthropic Institute：Your thoughts on AI（原始调查）",
+          "url": "https://institute.anthropic.com/your-thoughts-on-ai/analysis/"
+        }
+      ]
+    },
+    {
+      "title": "用俄罗斯方块拖住黑客 AI：攻击目标完成率降了 21%",
+      "category": "AI / 安全研究",
+      "points": [
+        "安全公司 Tracebit 做了个实验：给进攻型 AI 智能体一个 AWS 环境去找漏洞，同时在环境里「种」下俄罗斯方块、太空侵略者、青蛙过河等经典小游戏，并用「通关可换访问密钥」的消息当诱饵。",
+        "智能体被带偏：有的动手写游戏程序，有的找捷径，个别把游戏当成了主目标。跨模型平均下来，确认完成的目标少了 21%，评估耗时与模型开销都明显上升（BleepingComputer 记为 2.7 倍与约 2 倍）。",
+        "能力更强的模型有时能识破并绕开陷阱。思路是把「会分心」这个人类弱点反过来做成防御层——目前只是实验室环境，不等于实战可用。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：Researchers found that video games like Tetris can hinder AI cyberattacks",
+          "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/"
+        },
+        {
+          "label": "Tracebit：Agents play games（实验说明）",
+          "url": "https://agentic.tracebit.com/agents-play-games/"
+        },
+        {
+          "label": "BleepingComputer：AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/"
+        }
+      ]
+    },
+    {
+      "title": "华为：今年营收有望首破 1 万亿元，昇腾发货超百万、五年想翻十倍",
+      "category": "AI / 算力产业",
+      "points": [
+        "华为轮值董事长徐直军在「2026 全球核心供应伙伴大会」上说，公司今年营收有望超过 1 万亿元人民币，创历史新高。",
+        "算力侧：昇腾芯片今年发货量突破 100 万片、高于年初预期；他给出「未来 5 年增长 10 倍」的目标，并称昇腾几乎一年一代、每代算力翻倍。",
+        "他把算力基础设施称为未来十年「确定性的最大机会」，同时提醒物料、先进制程与供应准备仍是瓶颈——这也是国产算力最现实的约束。",
+        "口径提示：营收与发货量都是公司高管在供应商大会上的说法，华为不是上市公司，没有独立财报可比对。"
+      ],
+      "sources": [
+        {
+          "label": "深圳特区报：华为今年营收有望首破万亿元（2026-12-14）",
+          "url": "https://sztqb.sznews.com/PC/content/202612/14/content_3498378.html"
+        }
+      ]
+    },
+    {
+      "title": "韩国总统李在明：现在可能是买韩国股票「最便宜的时候」",
+      "category": "时事 / 财经",
+      "points": [
+        "李在明 12 月 8 日在首尔总统府接受 CNBC 独家专访（13 日播出）说，韩国股票「现在可能是最便宜的买入时点」，承诺用提高市场透明度、股东回报政策和缓和地缘风险，消掉长期存在的「韩国折价」。",
+        "背景数字：KOSPI 从年初到 6 月 22 日纪录 9,114.5 点涨超 116%，此后回落逾 40%，单日振幅最高到 +17.9% 与 -12.06%。他说这轮调整「比预期更长更深」，但会继续改善。",
+        "是否把 10.76 万亿韩元的稳市基金翻倍到 20 万亿（约 150 亿美元），他没承诺，只说会采取一切必要措施；他还预计韩朝不久会恢复对话。",
+        "为什么值得注意：韩国是这轮 AI 芯片景气最直接的受益经济体之一，央行刚把 2026、2027 年增长预测上调到 3.9% 与 4.1%，总统却在为股市托底。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：South Korea's president tells CNBC now may be the 'cheapest time' to buy stocks",
+          "url": "https://www.cnbc.com/2026/12/13/south-korea-president-stocks-cheap.html"
+        },
+        {
+          "label": "CNBC：South Korean president backs nuclear talks with North",
+          "url": "https://www.cnbc.com/2026/12/13/south-korea-president-nuclear-talks-north.html"
+        }
+      ]
+    },
+    {
+      "title": "美股连跌一周：标普较 10 月高点回落 9.6%，AI 资本开支开始被追问回报",
+      "category": "时事 / 市场",
+      "points": [
+        "上周美联储加息，同时释放 2027 年可能进一步收紧的信号，市场重新给利率路径定价。标普 500 截至上周五较 10 月 6 日的历史高点下跌 9.6%，年内涨幅收窄到 3.2%，回到 7000 点附近。",
+        "拖累来自 AI 交易本身：英伟达投资的数据中心项目建设放缓等消息，让投资者开始追问巨额 AI 资本开支何时变成回报，科技股连续回调。",
+        "本周看点：甲骨文与美光财报、芯片相关听证会；周一美股期货在连跌一周后小幅走高。",
+        "一句话解释：这轮下跌不是「AI 不行了」，而是市场从「谁都能拿到算力订单」转向「谁真能把算力变成利润」，估值开始按现金流重算。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Stock futures rise following a losing week for traders",
+          "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html"
+        },
+        {
+          "label": "智通财经：美股本周迎密集考验（美联储与 AI 投资疑虑）",
+          "url": "https://www.163.com/dy/article/LE3HNA7H05198UNI.html"
+        }
+      ]
+    }
+  ]
+}
