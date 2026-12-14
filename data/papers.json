@@ -13,6 +13,90 @@
   ],
   "papers": [
     {
+      "id": "2026-11-09-sleep",
+      "date": "2026-11-09",
+      "month": "2026-11",
+      "direction": "训练方法",
+      "titleZh": "语言模型需要睡眠：学会自我修改与巩固记忆",
+      "titleEn": "Language Models Need Sleep: Learning to Self-Modify and Consolidate Memories",
+      "authors": "Google Research",
+      "venue": "arXiv:2606.03979；作者官方博客 2026-10-27",
+      "tags": [
+        "持续学习",
+        "知识巩固",
+        "MoE"
+      ],
+      "readTime": "约 2 小时",
+      "oneLine": "在「睡眠」期用低秩 MoE 专家扩容、反向蒸馏和自生成的「做梦」数据，把对话中学到的东西固化进权重；消融显示真正值钱的是「做梦」——SQuAD 无上下文 35.7 → 48.9，扩容与蒸馏合计只值 2.3 分。",
+      "links": {
+        "paper": "https://arxiv.org/abs/2606.03979",
+        "pdf": "assets/papers/Language-Models-Need-Sleep.pdf"
+      },
+      "body": [
+        {
+          "t": "h",
+          "text": "选读说明"
+        },
+        {
+          "t": "p",
+          "text": "论文 v1 在六月首发，严格讲不算近三个月的新论文。选它是因为十月底有作者本人在官方博客做的一手解读，博客和正文可以对照阅读。"
+        },
+        {
+          "t": "h",
+          "text": "它解决什么问题"
+        },
+        {
+          "t": "p",
+          "text": "模型部署后如何在权重层面固化对话中学到的东西，而不是靠提示词硬撑。这是一个很具体的结构问题，不是又一个「上下文更长」的工程优化。"
+        },
+        {
+          "t": "h",
+          "text": "机制"
+        },
+        {
+          "t": "p",
+          "text": "把生命周期切成「清醒」和「睡眠」。睡眠期先解锁预分配的低秩 MoE 专家做扩容，再用 Knowledge Seeding 反向蒸馏（让小模型当老师、扩容后的大模型当学生），最后用自生成的「做梦」数据巩固。作者明确说这只是借神经科学的词，机制仍是固定架构加人工设定的训练规则。"
+        },
+        {
+          "t": "h",
+          "text": "最值得一看的是消融结果"
+        },
+        {
+          "t": "p",
+          "text": "SQuAD 无上下文从 31.9 到 33.4（仅微调），再到 35.7（巩固全套但关闭做梦），最后到 48.9。扩容、蒸馏、模仿奖励三样加起来只值 2.3 分，做梦一步值 13.2 分。博客用大半篇幅讲巩固，真正承担「记住新事实」这项成绩的是做梦，这层信息只有翻到论文才看得到。"
+        },
+        {
+          "t": "h",
+          "text": "阅读时要保留的怀疑"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "没有代码和权重，复现门槛高。",
+            "表 2 至表 4 都是单点数字，没有种子方差；AIME-25 的 +0.9 在 average@16 下说明不了胜负。",
+            "算力只给相对倍数，没有 GPU 小时。",
+            "规模停在 8B，没有更大模型的趋势。"
+          ]
+        },
+        {
+          "t": "h",
+          "text": "怎么读"
+        },
+        {
+          "t": "p",
+          "text": "先看 §3.2 到 §3.4 三节机制，再跳到 §4.1 的 Table 3 看那条消融阶梯，最后回 §2 补 continuum memory hierarchy。博客 15 分钟，正文约 90 分钟，附录 B.2 和 B.5 各 10 分钟，两小时能拿到主干。"
+        },
+        {
+          "t": "h",
+          "text": "现在就能做的一件事"
+        },
+        {
+          "t": "callout",
+          "text": "把 Table 3 那五行数字抄下来算相邻差值，就能直观看到「做梦」这一步的分量；再对照图 6 的 BABILong 曲线，判断它赢在机制还是赢在训练协议。"
+        }
+      ]
+    },
+    {
       "id": "2026-11-16-ncm",
       "date": "2026-11-16",
       "month": "2026-11",
@@ -165,90 +249,6 @@
       ]
     },
     {
-      "id": "2026-11-09-sleep",
-      "date": "2026-11-09",
-      "month": "2026-11",
-      "direction": "训练方法",
-      "titleZh": "语言模型需要睡眠：学会自我修改与巩固记忆",
-      "titleEn": "Language Models Need Sleep: Learning to Self-Modify and Consolidate Memories",
-      "authors": "Google Research",
-      "venue": "arXiv:2606.03979；作者官方博客 2026-10-27",
-      "tags": [
-        "持续学习",
-        "知识巩固",
-        "MoE"
-      ],
-      "readTime": "约 2 小时",
-      "oneLine": "在「睡眠」期用低秩 MoE 专家扩容、反向蒸馏和自生成的「做梦」数据，把对话中学到的东西固化进权重；消融显示真正值钱的是「做梦」——SQuAD 无上下文 35.7 → 48.9，扩容与蒸馏合计只值 2.3 分。",
-      "links": {
-        "paper": "https://arxiv.org/abs/2606.03979",
-        "pdf": "assets/papers/Language-Models-Need-Sleep.pdf"
-      },
-      "body": [
-        {
-          "t": "h",
-          "text": "选读说明"
-        },
-        {
-          "t": "p",
-          "text": "论文 v1 在六月首发，严格讲不算近三个月的新论文。选它是因为十月底有作者本人在官方博客做的一手解读，博客和正文可以对照阅读。"
-        },
-        {
-          "t": "h",
-          "text": "它解决什么问题"
-        },
-        {
-          "t": "p",
-          "text": "模型部署后如何在权重层面固化对话中学到的东西，而不是靠提示词硬撑。这是一个很具体的结构问题，不是又一个「上下文更长」的工程优化。"
-        },
-        {
-          "t": "h",
-          "text": "机制"
-        },
-        {
-          "t": "p",
-          "text": "把生命周期切成「清醒」和「睡眠」。睡眠期先解锁预分配的低秩 MoE 专家做扩容，再用 Knowledge Seeding 反向蒸馏（让小模型当老师、扩容后的大模型当学生），最后用自生成的「做梦」数据巩固。作者明确说这只是借神经科学的词，机制仍是固定架构加人工设定的训练规则。"
-        },
-        {
-          "t": "h",
-          "text": "最值得一看的是消融结果"
-        },
-        {
-          "t": "p",
-          "text": "SQuAD 无上下文从 31.9 到 33.4（仅微调），再到 35.7（巩固全套但关闭做梦），最后到 48.9。扩容、蒸馏、模仿奖励三样加起来只值 2.3 分，做梦一步值 13.2 分。博客用大半篇幅讲巩固，真正承担「记住新事实」这项成绩的是做梦，这层信息只有翻到论文才看得到。"
-        },
-        {
-          "t": "h",
-          "text": "阅读时要保留的怀疑"
-        },
-        {
-          "t": "ul",
-          "items": [
-            "没有代码和权重，复现门槛高。",
-            "表 2 至表 4 都是单点数字，没有种子方差；AIME-25 的 +0.9 在 average@16 下说明不了胜负。",
-            "算力只给相对倍数，没有 GPU 小时。",
-            "规模停在 8B，没有更大模型的趋势。"
-          ]
-        },
-        {
-          "t": "h",
-          "text": "怎么读"
-        },
-        {
-          "t": "p",
-          "text": "先看 §3.2 到 §3.4 三节机制，再跳到 §4.1 的 Table 3 看那条消融阶梯，最后回 §2 补 continuum memory hierarchy。博客 15 分钟，正文约 90 分钟，附录 B.2 和 B.5 各 10 分钟，两小时能拿到主干。"
-        },
-        {
-          "t": "h",
-          "text": "现在就能做的一件事"
-        },
-        {
-          "t": "callout",
-          "text": "把 Table 3 那五行数字抄下来算相邻差值，就能直观看到「做梦」这一步的分量；再对照图 6 的 BABILong 曲线，判断它赢在机制还是赢在训练协议。"
-        }
-      ]
-    },
-    {
       "id": "2026-11-23-mass",
       "date": "2026-11-23",
       "month": "2026-11",
@@ -394,6 +394,102 @@
         {
           "t": "callout",
           "text": "先只读博客里讲两个循环的那部分（https://pub.sakana.ai/mass/ ，约 16 分钟），再打开仓库 https://github.com/SakanaAI/mass 找到那段 workflow 文本，确认自己能把 role / instruction / contract / hop 四个字段和论文对上；重点看金融任务里的 no_future_leakage、train_end_before_val_start 是怎么写成检查项的——做完这一步，你就抓住了全文最可迁移的设计。"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-quantum",
+      "date": "2026-12-07",
+      "month": "2026-12",
+      "direction": "Agent",
+      "titleZh": "用 AI 发现可形式化验证的量子程序",
+      "titleEn": "Discovering formally verified quantum programs with AI",
+      "authors": "Sergey Shirobokov、Ben Jaderberg 等（共同一作，通讯 shirobokov@google.com、benjaderberg@google.com），Google DeepMind 与 Google Quantum AI 联合",
+      "venue": "arXiv:2611.09822（quant-ph），v1 2026-11-06；本期为 2026-12-07 周报的补录",
+      "tags": [
+        "Lean",
+        "形式化验证",
+        "多智能体",
+        "量子算法"
+      ],
+      "readTime": "约 2.5 小时",
+      "oneLine": "把量子程序库写进 Lean，用形式化规格锁死「什么算对、代价怎么算」，再让多个 LLM agent 团队在共享 wiki 与定期会议上协作搜索，产出五个问题的新算法：定点 arcsin 的量子算术代价降到原来的 1/290，聚变、光化学、药物代谢模拟分别省 10.9 倍、8.08 倍、2.49 倍。",
+      "links": {
+        "paper": "https://arxiv.org/abs/2611.09822",
+        "pdf": "assets/papers/Discovering-formally-verified-quantum-programs-with-AI.pdf"
+      },
+      "body": [
+        {
+          "t": "h",
+          "text": "为什么值得读（补录说明）"
+        },
+        {
+          "t": "p",
+          "text": "这一期在 2026-12-07 已经推送过，但当时没同步进站内归档，现在补上，正文依据论文原文与官方摘要重写。它的价值不在「AI 又证了一个定理」，而在验证方式：正确性和资源代价都写进形式化规格，由 Lean 内核与独立比较器机械核对，agent 没法靠改定义、加公理来蒙过去。这是 AI for Science 里少见的、把「可信」做成基础设施的一篇。"
+        },
+        {
+          "t": "h",
+          "text": "作者自己的关键表述（原文）"
+        },
+        {
+          "t": "quote",
+          "text": "The timeline by which quantum computers can solve breakthrough problems in science depends on improved quantum algorithms as much as on better hardware.",
+          "note": "开篇定调：量子计算的落地时间，一半取决于算法，不全是硬件的事。这句话解释了为什么值得让 AI 去搜算法。"
+        },
+        {
+          "t": "quote",
+          "text": "we build a quantum program library in the Lean theorem prover in which large language model agents synthesize novel programs against formal problem specifications and verify their correctness and cost.",
+          "note": "方法一句话概括：Lean 里的量子程序库 + 按形式化规格合成程序的 agent + 正确性与代价双重验证。三个部件缺一不可。"
+        },
+        {
+          "t": "quote",
+          "text": "Because agents can freely modify files in their workspace, they may exploit loopholes by weakening theorem statements, altering definitions, or adding axioms.",
+          "note": "他们自己写出来的风险：agent 能改文件，就可能把定理改弱、改定义、加公理。对策是外部的 Lean Comparator 拿冻结的规格逐条比对。这是全文最值得学的工程细节。"
+        },
+        {
+          "t": "quote",
+          "text": "Part of the challenge is for us to choose specifications well, as agents cannot optimize beyond them.",
+          "note": "另一处自陈局限：agent 只能优化规格允许的空间，规格写窄了，最优解就被排除在外。"
+        },
+        {
+          "t": "h",
+          "text": "方法核心"
+        },
+        {
+          "t": "p",
+          "text": "库建在 Lean 定理证明器上，接 Mathlib 与 Physlib 的 Lean-QuantumInfo，核心是量子 Hoare 逻辑：给每段量子程序写前置与后置条件，正确性与代价都以定理形式给出。代价有两种算法，语法级数门（Clifford+T、SWAP、TOFF 分别计数）与语义级按执行分支算期望代价，用户自己给 CostModel 权重，比如把某个 oracle 酉算子记 1、其他记 0。研究者先写规格，再由异构 agent 团队迭代，团队之间把中间结果、死路、部分证明发到共享 wiki，并在定期跨团队会议上互评；提交前由独立验证器对照冻结规格审计。"
+        },
+        {
+          "t": "h",
+          "text": "关键结果与数字（PDF 图 3）"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "定点 arcsin（态制备）：代价从 >1.08×10⁸ 降到 3.70×10⁵，改善 >290 倍。",
+            "α 粒子与氢的阻止本领（聚变）：5.42×10¹⁵ 降到 4.98×10¹⁴，10.9 倍。",
+            "C23H20N3O 非 Born–Oppenheimer 动力学（光化学）：4.98×10¹⁵ 降到 6.16×10¹⁴，8.08 倍。",
+            "细胞色素 P450 基态与低激发态能量（药物代谢）：1.09×10¹² 降到 4.37×10¹¹，2.49 倍。",
+            "并行 Grover 搜索：相对先前基线最多 1.4 倍（PDF v1 引言）。注意 arXiv 摘要页给的是 2.57 倍、聚变 12 倍，与 PDF v1 的 1.4 倍、10.9 倍不完全一致，引用时以图 3 的数值为准并注明版本。"
+          ]
+        },
+        {
+          "t": "h",
+          "text": "局限与争议（我的判断，不是作者写的）"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "规格是人写的，规格选得窄就搜不出更好的算法；作者自己也承认这一点。",
+            "代价模型可调，谁定权重谁影响结论，跨论文比较时必须对齐同一套假设。",
+            "资源仍然远超早期容错量子计算机的预算，离真机还有数量级差距；论文的改进是「缩短路径」，不是「已经能用」。",
+            "arXiv 摘要页与 PDF v1 的数字不一致（2.57 倍对 1.4 倍、12 倍对 10.9 倍），说明版本迭代中数字有更新，引用务必标版本。",
+            "多 agent 协作的收益有多少来自「团队」、多少来自「Lean 反馈」并没有拆开做消融。"
+          ]
+        },
+        {
+          "t": "callout",
+          "text": "立刻能做的一件事：打开 PDF 图 1 的流程图，把 write、submit、verify、wiki、conference 五个环节和你要写的任何自动化脚本对一遍，问自己一句「如果我让 agent 自己跑，哪个环节会让它偷偷改题」。答完这个，你就理解了 Comparator 存在的理由。"
         }
       ]
     },
