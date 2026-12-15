@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-15",
+  "window": "2026-12-14 08:00 — 次日 08:00（北京时间）",
+  "lead": "同一天里三家同时推进「代理」：OpenAI 的 Skydive 让 ChatGPT 直接接管 Mac，谷歌把 Gemini 代理改成常驻对话页并免费开放四国，苹果则在国行 iOS 27.3 里正式上线 Apple 智能、Siri 接入阿里千问。算力与政策一侧，甲骨文 Q2 云收入涨 80%、订单存量却掉了 4%，荷兰在 G20 为 ASML 游说反对美国 MATCH 法案，英国 CMA 下令 Meta 让第三方 AI 代理回到 WhatsApp。国际上，霍尔木兹海峡的「油轮触雷」说法被美军否认，俄国防部则正式下令圣诞与新年的三次停火。",
+  "note": "覆盖 2026-12-14 08:00 至 12-15 08:00（北京时间），共 8 条：AI 6 条、时事 2 条，AI 篇幅过半。与 12-11 至 12-14 各期不重复：GPT-6.3 Astra、Anthropic Model 7 与 49 万用户调查、OpenAI 数学手稿与能耗账、Tracebit 俄罗斯方块实验、NSPM-19 与马里兰州网络攻击、华为营收、李在明、美股连跌一周、G20 开幕与特朗普晚宴习近平均在前面出现过；12-12 写过普京「提议」节日停火，本期是俄国防部 12 月 14 日正式下达三次停火命令、泽连斯基确认，属于新进展，故收录并改写角度。来源配比：8 条中 6 条以外媒原创报道或海外一手资料为主（The Verge 2 条、CNBC 4 条，另引 OpenAI 与甲骨文官方发布页），2 条以国内来源为主（澎湃、央视、新华社、光明网）；AI 条目中 The Verge 与 CNBC 属外网科技媒体，满足「至少 1 条来自外网科技或学术媒体」。口径差异：霍尔木兹一条，新华社德黑兰电强调「美军空中护航下仍有油轮触雷」并给出国际海事组织的累计伤亡，CNBC 把重点放在美军中央司令部的否认、袭击未获证实与油价上，两侧链接都附；俄乌停火一条，乌方媒体（乌克兰真理报）当天以头条确认「三次停火」，同时指出这只是短期节日停火、莫斯科此前拒绝全面停火。社媒：本期没有以社媒为唯一来源的条目，霍尔木兹一条引用的是 CENTCOM、UKMTO、Kuwait Army 的官方 X 帖子，均已被 CNBC 报道核实。检索缺口：路透、美联社、彭博、金融时报、BBC、卫报、SCMP 的页面在本环境返回 403 或超时，DW、France24、Moscow Times 只返回空壳页；Ars Technica 返回 405；Nature、Science、MIT Technology Review 在窗口内没有可核实的独立新稿；乌克兰真理报文章直链被 Cloudflare 拦截，只能核对到其英文首页头条。",
+  "entries": [
+    {
+      "title": "OpenAI 推 Skydive：ChatGPT 直接接管你的 Mac，速度是过去的 17 倍",
+      "category": "AI / 产品",
+      "points": [
+        "12 月 14 日 OpenAI 向 ChatGPT 的 macOS 桌面端推送 Skydive：用语音或文字下指令，它会点开 App、改文件、在浏览器里替你操作，官方说「只用人类所需时间的一小部分」。",
+        "底层换成新的 GPT-6.1 Terra，不再逐帧读截图，而是接收屏幕实时视频流、同时直接处理语音，响应更快、上下文更完整。",
+        "在 OSWorld 2.1 桌面操作基准上，同一类任务旧方案约 11 分钟，Skydive 约 2 分钟；OpenAI 称整体是此前能力的 17 倍。",
+        "为什么值得注意：Anthropic、Perplexity、谷歌、微软都做过「AI 控电脑」，OpenAI 这次把速度当成卖点，说明竞争点已从「能不能做」转到「用起来顺不顺手」。"
+      ],
+      "sources": [
+        {
+          "label": "The Verge：OpenAI's Skydive lets ChatGPT control your computer",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
+        },
+        {
+          "label": "CNBC：OpenAI rolls out AI that lets users control a computer by talking to it",
+          "url": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html"
+        },
+        {
+          "label": "OpenAI 官方：Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/"
+        }
+      ]
+    },
+    {
+      "title": "谷歌七个月内第三次改版 Gemini 代理：Spark、Tasks 合并成一个常驻 Agent 页",
+      "category": "AI / 产品",
+      "points": [
+        "12 月 14 日谷歌发布重新设计的 Gemini 消费级代理：能打电话、网购、盯价格、代登录网站，并主动从用户的邮件、日历和其他已连接应用里提示信息。",
+        "交互上把「提问」与「派任务」两个开关合并为一个持续对话的 Agent 标签页，5 月的 Spark 与后来改名的 Tasks 一并并入；传统聊天仍保留，用于研究、写代码等单次任务。",
+        "先在美国、加拿大、澳大利亚、韩国免费开放，明年年初扩至更多国家；Gemini Live 的代理能力扩展到 70 多种语言。",
+        "竞争背景：Meta 的 Muse 9 月上线，扎克伯格称已有超 1000 万人配置、约四分之一每天使用；OpenAI 11 月推出可代付的 ChatGPT 钱包。谷歌称 Gemini 4 系列的 Hydrogen 与 Neon 让它能接更长的任务。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Google overhauls its Gemini AI agent to better compete with Muse and Dots",
+          "url": "https://www.cnbc.com/2026/12/14/google-gemini-ai-agent-redesign.html"
+        },
+        {
+          "label": "The Verge：Google's new Gemini agent looks a lot like Muse",
+          "url": "https://www.theverge.com/tech/1055733/google-gemini-ai-agent"
+        }
+      ]
+    },
+    {
+      "title": "国行 Apple 智能上线：iOS 27.3 推送，Siri 里可以直接叫千问",
+      "category": "AI / 产品",
+      "points": [
+        "12 月 15 日苹果随 iOS 27.3、iPadOS 27.3、macOS Golden Gate 27.3 面向中国用户推出首批 Apple 智能功能：实时翻译、写作工具、视觉智能、照片消除、智绘表情、照片自然语言搜索、邮件与通知摘要等。",
+        "与阿里巴巴合作：用户可在 Siri、写作工具、视觉智能里直接调用千问做文本与图像理解，需在系统设置里自行启用，可用千问账户或 Apple 账户登录；复杂任务可跳转千问 App 继续。",
+        "机型门槛：iPhone 15 Pro 系列及以后、iPhone 16 系列、iPhone Air、iPhone Duo，M1 及以后的 iPad 与 Mac；设备语言与 Siri 语言需设为简体中文或英文。",
+        "注意：这次不包含 WWDC 2026 上宣布的新一代 Siri AI 与其他下一代功能，首批只是基础能力；海外版新一代 Siri 还对依赖云端的部分功能设了每日用量上限。"
+      ],
+      "sources": [
+        {
+          "label": "澎湃新闻：苹果 iOS 27.3 正式发布，中国用户迎来 Apple 智能首秀",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34700278"
+        },
+        {
+          "label": "每日经济新闻：国行 Apple 智能正式上线，iPhone、iPad 和 Mac 均可调用千问",
+          "url": "https://www.nbd.com.cn/articles/2026-12-15/4678367.html"
+        },
+        {
+          "label": "IT之家：iOS / iPadOS 27.3 推送，阿里千问成苹果 AI 入华关键伙伴",
+          "url": "https://www.ithome.com/1/041/823.htm"
+        }
+      ]
+    },
+    {
+      "title": "甲骨文 Q2：云收入涨 80%、基础设施涨 146%，但订单存量掉了 4%",
+      "category": "AI / 产业",
+      "points": [
+        "截至 11 月 30 日的 2027 财年第二财季：营收 220.9 亿美元、同比增 38%，调整后每股收益 2.04 美元，均高于市场预期；云收入 143 亿美元（+80%），其中云基础设施增 146%、突破 100 亿美元。",
+        "隐忧在订单：剩余履约义务（RPO，已签约未确认的收入）为 6380 亿美元，环比降约 4%，低于分析师预期的 6918 亿美元；本季自由现金流为负 244 亿美元，债务逼近 1350 亿美元。",
+        "管理层说阿比林数据中心园区提前交付、把资本开支前移，并因监管变化剔除部分合同；CFO 表示除现有债务再融资外，到 2030 财年不再额外融资。",
+        "市场背景：甲骨文股价四季度已跌 28%；同日美股标普与纳指各跌 1.2%、道指跌近 500 点，AI 基建融资与明年加息预期是主要压力，财报后该股盘后转涨。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Oracle beats on earnings and guidance as cloud revenue jumps 80%",
+          "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+        },
+        {
+          "label": "甲骨文官方发布：Q2 results",
+          "url": "https://www.prnewswire.com/news-releases/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion-302966986.html"
+        },
+        {
+          "label": "每日经济新闻：甲骨文第二财季营收增长 38%，云基础设施收入同比增长 146%",
+          "url": "https://www.nbd.com.cn/articles/2026-12-15/4678367.html"
+        }
+      ]
+    },
+    {
+      "title": "荷兰在 G20 为 ASML 游说：美国 MATCH 法案要管到盟友的芯片设备",
+      "category": "AI / 政策与监管",
+      "points": [
+        "12 月 14 日 CNBC 报道：荷兰首相耶滕计划在迈阿密 G20 期间直接向特朗普提出，反对美国《硬件技术多边对齐法案》（MATCH Act）。",
+        "法案 4 月提出，近期因英伟达与中国获取 AI 芯片的争论再获动力：除限制 ASML 对华销售较旧设备，还要限制其维护服务；ASML 称中国约占其 2026 年净销售额的 20%。",
+        "程序上，众议院 12 月 10 日已阻止一次借国防授权法案推进的尝试，规则委员会本周一重新讨论；荷兰外贸部称正「全力阻止」该法案，认为现有出口管制已够用。",
+        "为什么值得注意：ASML 垄断最先进光刻机，是台积电代工英伟达 AI 芯片绕不开的一环；分析师提醒，进一步限制也可能反而加快中国自研设备的速度。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：ASML is caught in an export controls dispute heading to Trump's G20",
+          "url": "https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html"
+        }
+      ]
+    },
+    {
+      "title": "英国 CMA 下令：Meta 必须让第三方 AI 代理回到 WhatsApp",
+      "category": "AI / 政策与监管",
+      "points": [
+        "12 月 14 日英国竞争与市场管理局（CMA）发布临时命令，要求 Meta 在调查期间允许第三方 AI 代理接入 WhatsApp；此前 Meta 封堵了这类接入。",
+        "CMA 12 月 9 日已就「Meta 阻止竞品 AI 代理通过 WhatsApp 提供」立案；欧盟委员会今年 6 月也作过类似要求。",
+        "为什么值得注意：聊天应用正变成 AI 代理的入口，谁能读消息、代回复、代下单，就等于掌握下一层分发；这次是监管在调查尚未结束时先用临时命令把入口重新打开。",
+        "不确定项：命令只覆盖调查期，最终是否长期开放未定；最终裁决与 Meta 的应对都还要看后续程序。"
+      ],
+      "sources": [
+        {
+          "label": "The Verge：Meta ordered to allow third-party AI agents back on WhatsApp in the UK, for now",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055873/meta-ordered-to-allow-third-party-ai-agents-back-on-whatsapp-in-the-uk-for-now"
+        },
+        {
+          "label": "英国政府公告：CMA orders Meta to allow rival AI agents access to WhatsApp",
+          "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp"
+        },
+        {
+          "label": "英国政府公告：CMA launches investigation into Meta",
+          "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
+        }
+      ]
+    },
+    {
+      "title": "霍尔木兹：伊朗称 5 艘油轮触雷，美军否认；特朗普说可能「转攻」",
+      "category": "时事 / 国际",
+      "points": [
+        "12 月 13 日伊朗革命卫队海军称霍尔木兹海峡又有油轮触雷起火，把数字从 3 艘提高到 5 艘；美军中央司令部随后否认，称国际认可航道内没有船只触雷，今年早些时候已清雷、航道仍畅通。",
+        "联合海事信息中心说触雷说法未获证实，并把 12 月 11 日在阿曼附近被不明弹药击中的油轮认定为 Captain Leon、船员安全；英国 UKMTO 12 月 14 日又报告一艘油轮在阿曼外海被击中起火，本月已知袭击达 10 起以上。",
+        "同日特朗普在迈阿密与沙特国防大臣会面后说，美国可能对伊朗「转攻、把事情一次了结」，并称若国防授权法案限制对伊军事行动他将否决；众议院 12 月 10 日以 213 比 208 通过战争权力决议，要求未经国会授权撤军。",
+        "口径差异：新华社德黑兰电强调「美军空中护航下仍有油轮触雷」，并引国际海事组织统计称 2 月底以来商船遇袭 160 起、27 名海员死亡；CNBC 的重点是美方否认、袭击未获证实与油价维持高位。",
+        "另一起：伊朗革命卫队称用导弹和无人机袭击了科威特阿里·萨利姆基地的美军通信中心，科威特军方只说在拦截「敌对无人机」，未确认是否命中。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：'Finish it all up' — Trump says U.S. could go on the 'offensive' against Iran",
+          "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html"
+        },
+        {
+          "label": "新华社：伊朗称两艘油轮在霍尔木兹海峡触雷（德黑兰 12 月 14 日电）",
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=202612154d29c11645244a2babe3745f6ba7e71b"
+        },
+        {
+          "label": "腾讯新闻：霍尔木兹海峡油轮遇袭与美方回应",
+          "url": "https://news.qq.com/rain/a/20261215A04NNT00"
+        }
+      ]
+    },
+    {
+      "title": "俄国防部下令三次节日停火，泽连斯基确认，但战场没停",
+      "category": "时事 / 国际",
+      "points": [
+        "12 月 14 日俄国防部宣布，按最高统帅决定在整条交火线停火三次、每次两天（莫斯科时间）：12 月 24 日 0:01 至 26 日 0:01、12 月 31 日 0:01 至 2027 年 1 月 2 日 0:01、2027 年 1 月 6 日 0:01 至 8 日 0:01；期间炮兵、导弹兵、航空兵与无人机停止打击乌克兰全境。",
+        "俄方同时警告，若乌方破坏停火或袭击俄境内居民点与设施，将「对等回应」。安排源自 12 月 11 日普京与特朗普 45 分钟通话：普京提议后两个窗口，美方加提 12 月 24 日至 26 日。",
+        "泽连斯基 14 日说各方已就三个时段达成共识，正推进分阶段交换战俘，并呼吁继续加大对俄施压；乌克兰媒体指出这是短期节日停火，不是全面停火，特朗普同日仍批评泽连斯基「不做交易」。",
+        "为什么值得注意：停火合计只有 6 天、且以「对等回应」为前提；13 日至 14 日俄军仍发射 105 架无人机（乌方称拦截 80 架），造成 2 死 23 伤、多地停电，节前是边打边谈。"
+      ],
+      "sources": [
+        {
+          "label": "央视新闻：泽连斯基称各方已就岁末年初三个时段停火达成一致",
+          "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=10190456968589581017&channelId=1119"
+        },
+        {
+          "label": "新华社：俄国防部宣布岁末年初俄乌交火线停火 3 次",
+          "url": "https://my-h5news.app.xinhuanet.com/h5/article.html?articleId=202612142968365f53ca495983ceffa65fea7d6d"
+        },
+        {
+          "label": "光明网（中新网）：节日期间实施 3 次停火，俄国防部公布停火安排",
+          "url": "https://m.gmw.cn/2026-12/15/content_1304595164.htm"
+        }
+      ]
+    }
+  ]
+}
