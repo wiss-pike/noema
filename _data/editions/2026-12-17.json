@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-17",
+  "window": "2026-12-16 08:00 — 2026-12-17 08:00（北京时间）",
+  "lead": "谷歌把最强的网络安全模型单独拆出来，只给少数人用；同一天，美国四个州的总检察长把九家 AI 公司一起告上法庭，要求「验证安全前别再训练新模型」——监管和能力的边界，今天同时被往两头推。产业侧，苹果 85 亿美元向美光买内存、三星把得州投资加到 1330 亿美元，芯片产能继续往美国本土搬；国内则是百度文心智能体平台 12 月 31 日 0 点停运，「人人都能搭智能体」的平台潮退了一波。时事两条：以军误击联合国戈兰设施致 4 名维和人员死亡、霍尔木兹 4 艘油轮爆炸推高油价；美股则在科技股带领下反弹，道指终结五连跌。",
+  "note": "本期外网来源以 CNBC、TechCrunch、The Verge、Apple 官方新闻室与三星官方新闻稿为主；Reuters、AP、BBC、Al Jazeera 在本环境多次超时或被 403 拦截，相关事实改由上述媒体与国内媒体（澎湃、新华社、每日经济新闻、南方都市报）交叉核对，未采用无法核实的社媒传言。",
+  "entries": [
+    {
+      "title": "谷歌发布 Gemini Titanium：专找漏洞、直接写补丁的网络安全模型，明确不做通用发布",
+      "category": "AI·产业",
+      "points": [
+        "12 月 16 日 Alphabet 发布 Gemini Titanium，这是谷歌面向网络安全的最强模型：能找出软件漏洞、验证漏洞能否被利用，并直接写出补丁。它不会公开上线，只通过新的「Fairwind Beacon」计划定向开放给少数通过更严格审查的伙伴，企业客户则通过基于它的产品接入，包括谷歌 3 月以 320 亿美元收购的 Wiz 推出的 Red Agent（现为私测）。",
+        "官方给的对照很硬：Wiz 用谷歌通用模型 Gemini 4 Neon 扫同一份关键代码库 400 多个小时，直到不再发现新问题；换成 Titanium，10 小时内就挖出新的漏洞。另一场 48 小时测试里，5 名外部安全研究员用它找到 100 多个此前未知的高危漏洞，已披露或正在披露。",
+        "定价谷歌没公布；财联社、IT 之家等国内媒体称 API 为每百万 token 输入 6 美元、输出 30 美元，这一数字未获谷歌确认。测试方评价也很实在：Hacktron AI 称其「攻击性安全能力惊人」，Chainguard CEO 则说「坏消息是我们所有扫过的东西现在都多了一堆洞要补」。",
+        "为什么值得注意：本月 Anthropic 和 OpenAI 都在收紧最强网络模型，只给特定伙伴用；300 多名密码学研究者（含图灵奖得主 Martin Hellman、Bruce Schneier）联名要求解除限制，理由是「限制防守方等于给攻击方优势」。谷歌此时加码，等于在「安全」与「能力扩散」之间明确选了前者，同时给自家 AI 投入找到除云基建之外的第二个收费口——华尔街预计到 2031 年网络安全相关的 AI 支出会涨到现在的 6 倍。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
+          "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html"
+        },
+        {
+          "label": "TechCrunch：Google launches Titanium, its first dedicated frontier cyber model",
+          "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+        }
+      ]
+    },
+    {
+      "title": "美国四州总检察长起诉九家 AI 公司：安全未经验证前，暂停训练和发布新模型",
+      "category": "AI·政策",
+      "points": [
+        "12 月 16 日，罗德岛、肯塔基、新墨西哥、新罕布什尔四州总检察长组成的两党团体提起诉讼，被告是 Alphabet、谷歌、OpenAI、Anthropic、Meta、SpaceX，以及中国的阿里、DeepSeek、月之暗面（Moonshot AI）、智谱（Z.ai）。",
+        "诉求不是罚款：要求联邦法官在高风险 AI 系统的安全性通过独立验证之前，暂停其训练与发布；并要求法院指定「由公司出钱、能像员工一样进入内部」的独立安全评估员，强制披露安全事故与险兆，把至少 10% 的算力用于安全研究、用于提升模型能力的研发不超过 10%。",
+        "法律路径是这案子最值得看的地方：他们没等新立法，而是搬出公共妨害（public nuisance）、过失、以及有几百年历史的「异常危险活动」侵权原则，加上《儿童在线隐私保护法》，主张现有法律足够管住前沿 AI。新墨西哥州总检察长 Raúl Torrez 的说法是「我们用既有法律原则应对新技术造成的损害，不是在造新法」；最激进的一条是主张 AI 开发本身属于「超危险活动」，因此不必等到损害发生就能叫停。",
+        "为什么值得注意：这是把「AI 算不算异常危险活动」正式摆上法庭的第一案。法院一旦认下这个定性，监管就从「出了事追责」变成「没出事也能叫停」，对模型迭代节奏的影响远大于任何一部州法。Anthropic 回应称同意需要强政府监管、独立评估应写进法律，但不同意诉状中的主张。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：State AGs say they don't need new laws to rein in frontier AI",
+          "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/"
+        },
+        {
+          "label": "The Verge：States sue AI giants to halt 'ultrahazardous' AI development",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+        },
+        {
+          "label": "罗德岛州总检察长办公室：诉状与案件材料",
+          "url": "https://riag.ri.gov/ai"
+        }
+      ]
+    },
+    {
+      "title": "苹果 85 亿美元向美光买内存，专供自研 5G 基带，2028 年弗吉尼亚投产",
+      "category": "AI·产业",
+      "points": [
+        "12 月 16 日苹果宣布与美光达成 85 亿美元协议：美光在弗吉尼亚州马纳萨斯工厂为苹果生产自研蜂窝基带（modem）所需的特种内存（LPDDR5X），2028 年开始生产，预计支撑当地 3100 多个岗位。消息公布后美光美股收涨 7.87%，苹果微跌。",
+        "钱从哪来解释得很直白：苹果称这是把关税退款再投回美国，兑现年初的承诺；加上今年 7 月向博通承诺的 300 亿美元、本周开始在休斯敦出货首批美国组装 Mac mini，这些都属于 6000 亿美元在美投资计划的拼图。",
+        "要注意的是这次买的不是最紧缺的主力内存，而是基带用的特种内存——全球内存短缺正在推高整机成本，这笔单子短期缓解不了涨价，长期是把最容易被「卡」的一环往美国本土搬。",
+        "为什么值得注意：自研基带是苹果摆脱高通的最后一块拼图，而基带对内存的供应稳定性要求极高；把这条线写进美国本土合同，等于用「美产比例」给未来几年的 iPhone 供应上保险。"
+      ],
+      "sources": [
+        {
+          "label": "Apple Newsroom：Micron and Apple expand partnership with American-made memory",
+          "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/"
+        },
+        {
+          "label": "CNBC：Apple announces $8.5 billion deal with Micron for memory",
+          "url": "https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html"
+        }
+      ]
+    },
+    {
+      "title": "黄仁勋闭门听证承认还有更多涉外情事，此前证词的可信度被打问号",
+      "category": "AI·人物",
+      "points": [
+        "据《纽约时报》12 月 15 日报道、TechCrunch 12 月 16 日梳理：英伟达 CEO 黄仁勋在国会山一场闭门听证中承认，除此前被曝的 Megaspeed 高管 Alice Huang 之外，他还有更多涉及外国公民的婚外情，其中包括一名身在台湾的女性以及至少一名其他外籍女性。",
+        "这与他早前的证词直接冲突——他曾表示自 2023 年 1 月以来没有与 Alice Huang 之外的外籍人士有婚外情。其律师 John Fisher 称该陈述「仍然准确」，但报道认为新披露已让证词的可信度成为问题。目前没有迹象显示其他情事对象与外国情报机构有关。",
+        "同一时间英伟达内部也在调整：高管 Rory Kelleher 接手医疗健康业务副总裁 Kimberly Powell 的职责，Powell 处于自愿休假状态（彭博社报道）。",
+        "为什么值得注意：这件事之所以是国安议题而不是八卦，是因为美方官员认为 Alice Huang 是中国间谍，而她所在的 Megaspeed 两年内买了 48 亿美元英伟达芯片，司法部已接手相关调查。CEO 的私人关系被卷进出口管制的审查链条，英伟达的对华业务又多一层不确定性。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：The unfolding Jensen Huang scandal: a timeline",
+          "url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/"
+        },
+        {
+          "label": "The New York Times：Nvidia chief's testimony on affairs（12 月 15 日）",
+          "url": "https://www.nytimes.com/2026/12/15/us/politics/nvidia-chief-affairs-testimony.html"
+        }
+      ]
+    },
+    {
+      "title": "三星把得州投资从 370 亿美元加到 1330 亿，再建三座 2 纳米厂；台积电同日加码 226 亿",
+      "category": "AI·产业",
+      "points": [
+        "12 月 16 日三星宣布，将得克萨斯州投资规模从 370 亿美元提高到最高 1330 亿美元，在泰勒市现有两座先进厂之外再建三座晶圆厂，节点为 2 纳米及更先进；同时确认将在泰勒生产 HBM（高带宽内存）的基础裸片（base die）。",
+        "进度上，泰勒 1 厂已投产、2 厂在建，目标 2030 年量产；特斯拉是公开的锚定客户，2025 年签的 165 亿美元合同到 2033 年。三星称已在得州圈下可建 11 座厂的土地，过去五十年在美累计投入超过 1000 亿美元。",
+        "同一天台积电确认在得州布拉索斯县投资 226 亿美元建新厂群，首期 2000 多个岗位；加上苹果在得州仪器 600 亿美元项目里下芯片订单、马斯克的 Terafab 在格里姆斯县动工，美国正把最先进制程的产能整体往本土搬。",
+        "为什么值得注意：真正的瓶颈已经不是钱而是人——美国到 2030 年缺最多 15.7 万名熟练技工，台积电和 Terafab 正在用 20 万美元年薪加股票从三星挖人。产能建得起来、人招不满，是这批项目共同的风险。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Samsung ups Texas investment to $133 billion, will build three more chip fabs",
+          "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html"
+        },
+        {
+          "label": "Samsung Newsroom：Samsung to expand advanced semiconductor investment in Texas to US$133 billion",
+          "url": "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/"
+        }
+      ]
+    },
+    {
+      "title": "百度文心智能体平台 12 月 31 日 0 点停运，能力并入数字人平台「百度一镜」",
+      "category": "AI·产业",
+      "points": [
+        "12 月 16 日，百度文心智能体平台（AgentBuilder）更新停服公告：2026 年 12 月 31 日 0 点起停止运营，用户创建的智能体、插件、工作流、知识库全部无法访问，需自行备份迁移；账户里未结算的收益要尽快到百度交易平台提现。",
+        "这次关的不是「文心一言」：底层是文心大模型，面向普通用户的「文心」App 仍在运营，停的是给开发者搭智能体的那条工具产品线。百度回应称相关能力已整合进数字人平台「百度一镜」，从单一智能体形态转向「智能体 + 数字人」的多模态方向。",
+        "时间线：2023 年 9 月以「灵境矩阵」内测上线，2024 年 4 月更名文心智能体平台、李彦宏提出「人人都可以成为开发者」，2025 年 7 月号称超过 100 万开发者、30 万家企业入驻；2026 年 8 月 31 日先关掉智能体创建与工作流创建入口，12 月 31 日正式停运，前后约两年八个月。",
+        "为什么值得注意：今年 7 月豆包、通义千问已同期下线智能体功能，国内「人人都能搭智能体」的平台潮正在退去——免费工具做不成生意，能力被收回到大厂自己的入口里。对正在学搭智能体的人来说，选平台时「会不会关停」已经是必须算的一项。"
+      ],
+      "sources": [
+        {
+          "label": "澎湃新闻：百度文心智能体平台发布停服公告",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34712007"
+        },
+        {
+          "label": "南方都市报：百度文心智能体平台将停服，相关产品能力整合至数字人业务",
+          "url": "https://www.nfnews.com/content/O3GA7amKo0.html"
+        }
+      ]
+    },
+    {
+      "title": "以军炮击联合国戈兰设施致 4 名维和人员死亡；同日霍尔木兹 4 艘油轮爆炸，油价跳涨",
+      "category": "时事·中东",
+      "points": [
+        "当地时间 12 月 16 日，以军在叙利亚南部行动期间，一枚炮弹击中联合国脱离接触观察员部队（UNDOF）一处设施。以方最新消息称造成 4 名维和人员死亡（其中 2 人为尼泊尔籍）、至少 10 人受伤，以军承认系误击，初步调查称是装填发射药量失误导致炮弹射程不足，已成立调查委员会，以总理表示哀悼。",
+        "联合国秘书长古特雷斯当天在任内最后一场记者会前表示「深切悲痛」，并向 12 名受伤的尼泊尔籍维和人员慰问；叙利亚方面强烈谴责。这是本轮以叙方向冲突以来第一次出现联合国维和人员成批死亡。",
+        "同一天下午，伊朗革命卫队海军称霍尔木兹海峡东西两侧共 4 艘油轮发生爆炸起火（两艘在海峡以东做船对船原油转运时爆炸，两艘在海峡西侧爆炸引发大火），并宣布海峡的海上交通管理、智能监控与管控进入「新阶段」，要求船东与船长遵守相关安全规定。",
+        "市场立刻反应：布伦特原油期货结算涨 3.62%，17 日早间报 86.52 美元/桶，WTI 涨约 3% 至 78 美元上方。全球约五分之一的海运原油要过霍尔木兹，这条水道的任何「管理新阶段」都会直接写进油价，也会通过成品油价格传回国内。"
+      ],
+      "sources": [
+        {
+          "label": "澎湃新闻：以色列披露「误击联合国哨所致多人死伤」初步调查结果",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34717805"
+        },
+        {
+          "label": "新华社（英文）：UN chief expresses sorrow over deaths of 2 Nepalese peacekeepers in Golan",
+          "url": "https://english.news.cn/20261217/e1a39ba9869840fbbd0575d34c4e3dba/c.html"
+        },
+        {
+          "label": "每日经济新闻：霍尔木兹海峡油轮爆炸、国际油价大涨",
+          "url": "https://www.nbd.com.cn/articles/2026-12-17/4680428.html"
+        }
+      ]
+    },
+    {
+      "title": "科技股领涨，道指涨 203 点终结五连跌，费半指数涨超 5%",
+      "category": "时事·市场",
+      "points": [
+        "12 月 16 日美股收盘：道指涨 202.91 点（+0.4%），终结五连跌；标普 500 涨 1.2%，纳指涨 1.5%。标普年内涨幅回到 1.9%，纳指 0.9%，道指仍跌 0.3%。",
+        "领涨的正是被打了一个月的科技与半导体：VanEck 半导体 ETF 涨超 5%，美光涨超 7%（苹果 85 亿美元订单）、AMD 涨超 9%，代工与网络设备端的 Jabil、Ciena 大涨，整个科技板块涨超 2%。",
+        "触发因素有两层：甲骨文前一日财报好于预期，以及市场认为「AI 资本开支见顶」这轮定价已经走完。Truist 首席投资官 Keith Lerner 的说法是，半导体和科技板块守住了 11 月 20 日的低点，现在「科技交易的地面零点开始出现买盘」，估值和盈利已经重置了 50%。",
+        "为什么值得注意：这轮反弹能不能持续，周四盘后美光的财报是第一道考题；而利率与网络安全威胁仍被点名为两个压制项——后者刚好和上面那条 AI 辅助攻击的新闻对得上。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Dow jumps 200 points to snap 5-day slide; S&P 500 clings to 2026 gain as tech rebounds",
+          "url": "https://www.cnbc.com/2026/12/16/stock-market-today-live-updates.html"
+        }
+      ]
+    }
+  ]
+}
