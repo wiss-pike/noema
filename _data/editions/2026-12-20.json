@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-20",
+  "window": "2026-12-19 08:00 至 2026-12-20 08:00（北京时间）",
+  "lead": "今天的主线是「谁能用 AI 做什么」：Anthropic 在下一代 Opus 里直接屏蔽预训练研究，被批借安全之名限制竞争；Meta 反手开源单卡可跑的 30B 模型 Muse Glimmer 1.5；美国空管一线管制员举报 AI 工具上线太急；世界人工智能合作组织在上海实体化运转。时事四条：胡塞武装威胁打击沙特全部红海港口，欧盟为黑海商船遇袭追加 7000 万欧元，纽约州长否决监控定价禁令反而让纽约市禁令原样生效，各国抢建小堆核电却谈不拢谁掏钱。",
+  "note": "本期 8 条中 6 条以外媒原创或海外一手资料为主（TechCrunch 3 条、Meta/Hugging Face 官方 1 条、CNBC 1 条、欧盟委员会声明 1 条），国内来源 2 条（新华社、央视）。Reuters、AP、BBC、Bloomberg、FT、SCMP、Nikkei Asia 在本环境仍超时或被 403 拦截，胡塞一条以新华社英文与央视交叉核对；欧盟声明正文未取到，金额与用途以央视、财联社转述加欧委会新闻发布页交叉核对。社媒（X、微博、小红书、知乎、B 站）本期未取到可核实的一手账号内容，故未收录，也未用转述顶替。",
+  "entries": [
+    {
+      "title": "Anthropic 在下一代 Opus 里屏蔽「预训练研究」，被指借安全之名限制竞争",
+      "category": "AI·政策",
+      "points": [
+        "12 月 18 日（周五），Anthropic 联合创始人 Sam McCandlish 宣布：下一代 Opus 会屏蔽针对「预训练」（大模型训练的第一阶段，用海量数据把模型底子练出来）的研究请求。被拦下的用户会收到提示，可选择改用旧模型继续；他承认拦截「不会完美，可能误伤与大模型训练相关的正常工作」。",
+        "官方理由是防「算力倍增器」外流：如果 AI 能帮人用更少芯片练出同样强的模型，等于让危险模型扩散、把研发速度推到人类控制不住的地步。Anthropic 同时表态更希望政府立法，对所有前沿公司（包括自己）设 60 至 90 天等待期，并给政府叫停训练或发布的权力。",
+        "反弹集中在双重标准：Epic 首席执行官 Tim Sweeney 称这「绝对不是安全功能」；有评论指出 Anthropic 内部照做「递归自我改进」却禁止外部研究；一位工程师统计 X、Hacker News、Reddit 上 374 条回应，291 条反对、8 条支持。",
+        "为什么值得注意：这是前沿实验室第一次在产品层面直接对「研究用途」设卡，把「谁能做前沿研究」从技术问题变成商业与监管问题。对做 AI 的学生，最现实的影响是以后用商用模型跑训练类实验可能先撞墙。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：Is Anthropic restricting AI research for safety — or to 'kneecap' its competitors?",
+          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+        },
+        {
+          "label": "Anthropic：Expanding safeguards for AI research",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        }
+      ]
+    },
+    {
+      "title": "Meta 开源 30B 的 Muse Glimmer 1.5：单卡可跑，编程跑分追平 2.8T 的 Kimi",
+      "category": "AI·开源模型",
+      "points": [
+        "12 月 19 日至 20 日凌晨，Meta 发布开放权重模型 Muse Glimmer 1.5，约 296 亿参数、稠密多模态，权重与自带的本地推理框架均采用 Apache 2.0，可商用，能在单张消费级 GPU 或 Mac 上运行，另提供 NVFP4 与 INT4 量化版本降低内存占用。",
+        "相比初代新增视频输入，上下文窗口扩到 100 万 token；Meta 称它由更大的 Muse Wonder 蒸馏而来，在智能体调用与编码任务上属同尺寸最佳，官方基准 SWE-Bench Verified 为 76.0%，并提供长序列工具调用与失败后自动重试。",
+        "国内测评账号称，它在某项编程测试中追平总参数 2.8 万亿的 Kimi K3.1 Pro，两者参数量相差 90 多倍；这类对比多为厂商自测口径，跨尺寸横评需谨慎看。",
+        "为什么值得注意：开源阵营今年的打法是「小到能在家用电脑上常驻」，本地智能体第一次有了不依赖云端的底座；对个人开发者，等于把「跑一个长文档助手」的硬件门槛压到一张显卡。"
+      ],
+      "sources": [
+        {
+          "label": "Hugging Face：meta-models/Muse-Glimmer-1.5-30B",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+        },
+        {
+          "label": "腾讯新闻（IT时代网）：Meta 开源多模态模型 Glimmer 1.5，新增视频输入单卡可跑",
+          "url": "https://news.qq.com/rain/a/20261220A04F8D00"
+        }
+      ]
+    },
+    {
+      "title": "FAA 举报人：AI 空管工具上线太急，管制员被搞得「一头雾水」",
+      "category": "AI·安全",
+      "points": [
+        "TechCrunch 12 月 19 日报道，美国联邦航空管理局（FAA）空中交通管制员 Michael Rejent 向国会提交举报材料，指 FAA 把名为 SMART 的 AI 工具「仓促集成」进空管流程，同事普遍「困惑、沮丧」。《纽约时报》、NPR 亦有报道。",
+        "举报称今秋出现多次 SMART 建议与当地专家判断相冲突的情况。代理律师的表述是：这个工具有潜在价值，但「仓促实施增加了飞行公众的风险」。",
+        "FAA 此前把 AI 定位为减轻管制员负荷、辅助排班的工具，此次争点不是「AI 准不准」，而是「人还来不来得及否决它」——紧急场景里，多一层需要判断的提示，本身就是负担。",
+        "为什么值得注意：这是 AI 进入高后果场景（空管）后第一份来自一线管制员的正式举报，也会成为其他行业评估「AI 辅助」时引用最多的案例。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：FAA whistleblower says AI rollout is leaving air traffic controllers 'confused and frustrated'",
+          "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
+        },
+        {
+          "label": "NPR：FAA whistleblower disclosure coverage",
+          "url": "https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk"
+        },
+        {
+          "label": "举报材料原文（PDF，Government Accountability Project）",
+          "url": "https://whistleblower.org/wp-content/uploads/2026/12/Rejent-FAA-Disclosure.pdf"
+        }
+      ]
+    },
+    {
+      "title": "世界人工智能合作组织在上海实体化运行，陈杰任首任秘书长",
+      "category": "AI·治理",
+      "points": [
+        "12 月 19 日，世界人工智能合作组织（WAICO）理事会首次全体会议在上海举行，审议通过理事会议事规则、秘书处工作条例和财务条例，任命同济大学原校长陈杰为首任秘书长，外交部副部长马朝旭任理事会主席，创始成员国及相关国际组织代表 300 多人与会。",
+        "王毅到会致辞，宣布中方六项支持：协助成员国交流 AI 战略与法规、支持成员国部署训练「主权大模型」并共建开源生态、提供融资与援助、优先提供研修培训名额、推动气象智能预警方案「妈祖」优先落地、协助应对 AI 安全风险。",
+        "该组织 2026 年 7 月 16 日在上海签署成立协定，是 AI 领域第一个政府间国际组织，总部设在上海。本次会议标志其从「签约」进入「实体运转」，并已就 2027 年重点工作形成共识。",
+        "为什么值得注意：全球 AI 治理此前主要靠峰会和宣言，现在多了一个有秘书处、有预算条例的常设机构，且总部在中国。以后「AI 标准谁定、算力怎么分」会多一条制度赛道，发展中国家的话语权是它主打的角度。"
+      ],
+      "sources": [
+        {
+          "label": "新华社（中国网转载）：世界人工智能合作组织进入实体化运行新阶段",
+          "url": "https://news.china.com.cn/2026-12/20/content_118821181.shtml"
+        },
+        {
+          "label": "北京日报：陈杰任世界人工智能合作组织首任秘书长（含王毅致辞）",
+          "url": "https://news.bjd.com.cn/2026/12/20/12073966.shtml"
+        }
+      ]
+    },
+    {
+      "title": "胡塞武装威胁打击沙特全部红海港口，吉达在列",
+      "category": "时事·中东",
+      "points": [
+        "12 月 19 日晚，胡塞武装军事发言人萨雷亚称，包括吉达港在内的沙特红海沿岸所有港口「都将成为打击目标」，要求港口工作人员与附近居民立即撤离、航运公司立即撤船，以报复沙特当天对也门荷台达省伊萨角港的空袭。",
+        "沙特主导的多国联军承认打击了伊萨角港，并对三艘「向该港口走私关键资源」的船只采取行动，称其违反联合国核查机制；胡塞方面称沙特空袭萨那北部能源设施致至少 10 人死亡、33 人受伤，当天还称袭击了沙特贾赞地区发电站。",
+        "为什么值得注意：红海—曼德海峡是中国货物进出欧洲的主要通道之一，吉达是红海侧最大集装箱港。若船公司真的撤船，绕行好望角会让运价和到货时间再抬一轮；这条线 12 月以来已因油轮爆炸多次紧张。"
+      ],
+      "sources": [
+        {
+          "label": "新华社英文：Houthis threaten to target all Saudi Red Sea ports",
+          "url": "https://english.news.cn/20261220/6985ab57b8c6455e8317774ec863a928/c.html"
+        },
+        {
+          "label": "央视新闻：胡塞武装对沙特吉达港等地发出袭击警告",
+          "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=14069006913427666085&channelId=1119"
+        }
+      ]
+    },
+    {
+      "title": "三艘商船在黑海遇袭，欧盟追加 7000 万欧元补搜救",
+      "category": "时事·欧洲",
+      "points": [
+        "12 月 19 日，欧盟委员会主席冯德莱恩就三艘商船在黑海遭袭发表声明，宣布额外调动 7000 万欧元，用于加强罗马尼亚和保加利亚沿海的搜救能力，并加快建立黑海海事安全中心。",
+        "罗马尼亚称 18 日有 3 艘商船在其黑海沿岸遭无人机袭击，部分船员受伤、有人失踪，并指俄罗斯为幕后；俄方尚未公开承认或否认。冯德莱恩称「黑海的安全关系到整个欧盟的安全」，并呼吁把圣诞停火安排扩展到黑海海域及沿岸。",
+        "为什么值得注意：黑海同时是乌克兰粮食和俄罗斯石油的出口通道，商船连续被袭意味着战事外溢到航运保险与粮价；欧盟选择「搜救加中心」而不是军事回应，是在避免直接卷入。"
+      ],
+      "sources": [
+        {
+          "label": "欧盟委员会新闻发布页：Statement by President von der Leyen on the attacks by Russia on commercial vessels in the Black Sea（19 Dec 2026）",
+          "url": "https://ec.europa.eu/commission/presscorner/home/en"
+        },
+        {
+          "label": "财联社：欧盟称将加大投资以加强黑海海上安全",
+          "url": "https://www.cls.cn/detail/2566894"
+        }
+      ]
+    },
+    {
+      "title": "纽约州长否决「监控定价」禁令，反而让纽约市禁令原样生效",
+      "category": "时事·监管",
+      "points": [
+        "12 月 19 日，纽约州州长霍楚尔表示将否决州层面的「监控定价」禁令——即企业用个人数据给不同顾客算出不同价格。她在给《纽约时报》的声明里说，要保护消费者免受「剥削性做法」，但也不该阻止商家给真实优惠。",
+        "结果与直觉相反：州法若通过会「抢占」纽约市法，现在州法被否，纽约市 12 月 12 日自行通过、定于 2027 年 12 月生效的禁令反而能原样落地，且覆盖网约车等服务，而不只是商品。",
+        "为什么值得注意：算法定价正在电商、打车、外卖里普及，「同一趟车不同价」已经是日常体验。这是美国第一次出现城市级真禁令，会成为其他地区立法的模板；对留学生，打车和买机票时的「大数据杀熟」在纽约市将属违法。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：Kathy Hochul's veto looks like good news for NYC surveillance pricing ban",
+          "url": "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/"
+        },
+        {
+          "label": "The New York Times：Hochul vetoes NY surveillance pricing ban",
+          "url": "https://www.nytimes.com/2026/12/19/nyregion/hochul-ny-surveillance-pricing-ban-veto.html"
+        }
+      ]
+    },
+    {
+      "title": "小堆核电竞赛：各国都在建，却谈不拢谁先掏钱",
+      "category": "时事·能源",
+      "points": [
+        "CNBC 12 月 19 日梳理：全球在建核反应堆 76 座、约 80 吉瓦，但大型机组普遍拖期超支（英国欣克利角 C 已比原计划晚十余年且尚未发电），各国因此转向工厂化建造的模块化小堆（SMR）。",
+        "英国选定罗尔斯·罗伊斯 SMR 在威尔士 Wylfa 建三台，已拨 25 亿英镑公共资金，最终投资决定要到 2029 年；波兰公司 SGE 则提出在英建 14 台 GE Vernova 日立 BWRX-300 的私营融资方案，称最终可满足英国约 11% 的用电需求。",
+        "中国被普遍视为陆上小堆商业化部署的领跑者，走国家主导路线；美国依赖私营企业但审批周期长。国际能源署估计到 2050 年全球可建成 1000 台以上，单项目投资可降到海上风电量级。",
+        "为什么值得注意：AI 数据中心把「稳定基荷电」变成硬需求，小堆成了最热标的；但首堆风险由谁承担（政府兜底还是用户付溢价）还没谈拢，这直接决定未来十年电价和算力成本。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Countries are racing to build small nuclear reactors. They disagree on who should pay",
+          "url": "https://www.cnbc.com/2026/12/19/small-modular-reactor-nuclear-funding-smr-rolls-royce-sge.html"
+        }
+      ]
+    }
+  ]
+}
