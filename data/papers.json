@@ -3,7 +3,7 @@
     "title": "Noema",
     "subtitle": "诺埃玛 · 论文精读归档",
     "intro": "每周一篇，只收 AI 核心技术方向。读过的论文按月留在这里，随时可以翻回去。",
-    "updated": "2026-12-14"
+    "updated": "2026-12-21"
   },
   "directions": [
     "架构",
@@ -620,6 +620,145 @@
         {
           "t": "callout",
           "text": "立刻能做的一件事：打开 PDF 第 4 页的图 1，把中间那行（拟合了 Toffset）和底行（Toffset = 0）对照着看，再拿你自己任何一个训练脚本的 loss log（课程作业的 MNIST 也行），按式(2.1)(2.2) 换成归一化坐标，只调 Toffset 一个数，看不同 learning rate 的曲线能不能塌成一条。半小时内你会对 training-progress offset 有手感，比读十遍公式强。"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-commit",
+      "date": "2026-12-21",
+      "month": "2026-12",
+      "direction": "训练方法",
+      "titleZh": "模型该多快承诺监督信号：在 Tsallis 损失连续体上训练推理模型",
+      "titleEn": "How Fast Should a Model Commit to Supervision? Training Reasoning Models on the Tsallis Loss Continuum",
+      "authors": "Chu-Cheng Lin、Eugene Ie（均为 Google；博客署名为 Google Cloud 软件工程师与高级工程总监）",
+      "venue": "arXiv:2604.25907（cs.LG，交叉 cs.AI），v1 2026-04-28，v4 2026-12-09，40 页；Google Research 官方博客 2026-12-04 由两位作者署名",
+      "tags": [
+        "推理模型",
+        "post-training",
+        "RLVR",
+        "Tsallis q-log",
+        "GARL",
+        "冷启动"
+      ],
+      "readTime": "约 2 小时",
+      "oneLine": "把 SFT 与 RLVR 写成同一个 Tsallis q-log 损失族的两端，用承诺参数 q 控制每条样本的梯度按当前成功率放大多少倍；q 取中间值时无需任何推理标注，模型只靠问答对就能跳出零分冷启动，20% 标签噪声下 m@16 只掉 1%。",
+      "links": {
+        "paper": "https://arxiv.org/abs/2604.25907",
+        "blog": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+        "pdf": "assets/papers/How-Fast-Should-a-Model-Commit-to-Supervision.pdf"
+      },
+      "body": [
+        {
+          "t": "h",
+          "text": "为什么值得读"
+        },
+        {
+          "t": "p",
+          "text": "这周这篇值得读，是因为它把「推理模型为什么必须先 SFT 再 RL」这件事，从人人都照做的经验配方变成了可以推的数学：一条 Tsallis q-log 损失族，一个承诺参数 q，把 SFT 与 RLVR 放在同一根轴上，顺带给出一个不需要任何推理标注的单阶段训练法 GARL。你现在手上的微积分、线性代数和一点概率就够跟上它的核心推导，不涉及分布式训练。说明一句：这篇不是本月新投稿——v1 于 2026-04-28 挂上 arXiv，现行 v4 是 2026-12-09，Google Research 官方博客 2026-12-04 由两位作者署名发布，属于这项工作最新一次公开；与前几期（Sleep、Next-Concept、MASS、量子形式化、Universal scaling law）无重叠。"
+        },
+        {
+          "t": "h",
+          "text": "作者本人怎么说（原句 + 解释）"
+        },
+        {
+          "t": "quote",
+          "text": "In our research, we answer all three questions with a single parameter that we call commitment, and show that setting it high enough during commitment tuning enables a model to learn to reason from question-answer pairs alone.",
+          "note": "官方博客开篇。三个问题是他们自己列的：为什么 RLVR 没有 SFT 热身就停住、SFT 到底贡献了什么、为什么这两步的顺序不能反过来。作者说一个参数同时回答这三问。"
+        },
+        {
+          "t": "quote",
+          "text": "Every point along the axis shares the same gradient direction. What the commitment parameter q changes is a single, per-instance scaling factor.",
+          "note": "全篇的机制核心。q 不改梯度方向，只改每条样本的步长，所以它不是又一种 loss 加权技巧，而是把「难样本多走几步」写成了闭式放大因子 P_θ^{-q}；这个因子对每条样本不同，学习率复制不出来。"
+        },
+        {
+          "t": "quote",
+          "text": "Commitment is the training-time counterpart of inference temperature.",
+          "note": "作者自己给的类比，最适合先记住：推理时温度决定模型多相信自己的分布，训练时 q 决定每次更新被拉向「模型现在还产不出的监督信号」的力度。"
+        },
+        {
+          "t": "quote",
+          "text": "High commitment escapes fast. The escape time grows only logarithmically as the initial success probability falls toward zero, but the loss fits the training signal exactly, errors included.",
+          "note": "速度的代价。与之对称的是低 q：有界损失会把被污染的信号挡在外面，所以抗噪；但逃逸时间至少按 1/p0 增长，冷模型几乎不动。这一对不对称正是全文的骨架。"
+        },
+        {
+          "t": "quote",
+          "text": "At q = 1, this amounts to SFT on the model's own sampled traces, each weighted by how likely it is to lead to the correct answer.",
+          "note": "端点语义。论文正文写得更硬：GARL 在 q=0 退化成 RB-REINFORCE，在 q=1 退化成 IWAE 梯度；PAFT 在 q=1 退化成 EM 的 M 步，也就是在自己采样的轨迹上做 SFT。"
+        },
+        {
+          "t": "h",
+          "text": "问题背景"
+        },
+        {
+          "t": "p",
+          "text": "标准配方两步走：先用人工标注的推理轨迹做 SFT，让模型学会按格式一步步想；再用可验证奖励的 RLVR（reinforcement learning from verifiable rewards，奖励来自「答案是否与标准答案精确匹配」这类可自动判定的规则）把准确率推上去。它带着两个前提：干净的轨迹得存在，模型也不能太不校准。轨迹根本拿不到的场景——机器人移动前的路径点、agent 在 app 里的点击序列、化学反应里的键变顺序——SFT 无从下手；模型太弱时 RLVR 又卡在冷启动（初始成功率 p0≈0）几乎没有梯度。Rao–Blackwell 化的 RB-RLOO 能把方差压下去，却压不掉逃逸时间，这正是本文第一组定理想证明的东西。"
+        },
+        {
+          "t": "h",
+          "text": "方法核心"
+        },
+        {
+          "t": "p",
+          "text": "用 Tsallis q-logarithm（把 ln 换成 ln_q 的一族广义对数）定义损失族 J_Q，q∈[0,1]。q=0 是 RLVR：精确匹配奖励下的策略梯度；q=1 是「把推理轨迹当隐变量积分掉」的对数边际似然，而标准 SFT 是这个目标的 ELBO 下界，区别只在把轨迹钉死在标注上还是留它自由。族内所有成员梯度同向，只差一个逐样本放大因子 P_θ^{-q}：初始成功率 1e-9 时，q=1 相对 q=0 把这条样本的梯度放大约十亿倍，q=0.75 约 560 万倍。两个估计器把固定 q 变成能跑的算法：GARL 从先验采 M 条轨迹、用 w̄_M^{-q} 放大 RL 梯度（ratio 估计，偏差 O(q/(M P_θ^q))）；PAFT 从后验重采样、用 w̄_M^{1-q} 衰减。理论侧：梯度流下成功率满足 ṗ = p^{2−q}‖s‖²，于是 q=0 逃逸要 Ω(1/p0)、q=1 只要 Θ(log(1/p0))；噪声侧是它的对偶，记忆速度同样按 p̃0^{-(1−q)} 放大，所以「先 SFT 后 RL」是一次有理由的硬切换，反序则既慢又容易把错标学进去。"
+        },
+        {
+          "t": "h",
+          "text": "关键实验与数字"
+        },
+        {
+          "t": "p",
+          "text": "设定：冷启动，只给线性化的（问题, 答案）对，没有任务描述、没有格式提示、没有推理标注；三个模型 Qwen 3 0.6B、Qwen 3 8B、Gemma 4 E4B；三项基准 FinQA、HotPotQA、MuSiQue；评测每个 prompt 采 16 次，报 p@1、p@16、m@16（多数投票）。"
+        },
+        {
+          "t": "p",
+          "text": "① 相变：GRPO 与 GARL 在 q≤0.5 时，0.6B 上三项基准全部 0 分，q≥0.75 才逃逸；8B 阈值上移到 q≥0.85（q=0.75 仍是 0）；Gemma 4 E4B 在 FinQA、HotPotQA 是 q≥0.5，MuSiQue 要 q≥0.75。是拐点而不是渐变，与定理 3.1 在固定预算下给出的临界 q 一致。"
+        },
+        {
+          "t": "p",
+          "text": "② 0.6B 在 q=0.75：FinQA 30.5/61.5/38.6，HotPotQA 53.4/74.6/57.4，MuSiQue 27.5/58.3/35.6。对照「带 prompt＋塑形奖励」的 GRPO 是 30.1/57.9/37.1、53.2/67.7/55.4、28.9/51.7/34.0——完全不给 prompt，反而在 m@16 上领先 1.5–2.0 分。"
+        },
+        {
+          "t": "p",
+          "text": "③ 8B 在 q=0.85：45.0/75.2/52.9、64.8/81.5/68.6、58.7/78.8/62.9；相对塑形 GRPO 的 m@16 是 +4.2/+4.4/+5.3，但 p@1 不是全面赢（FinQA 45.0 对 46.9）。Gemma 4 E4B 的 FinQA 差值最夸张，q=0.75 的 m@16 是 50.2，塑形 GRPO 只有 20.5。"
+        },
+        {
+          "t": "p",
+          "text": "④ 噪声：FinQA、0.6B，把 20% 训练答案换成别的题的答案。q=1 掉 6.3 分 p@1（−29%）、−12% p@16、−19% m@16；q=0.75 只掉 0.9（−3%）、0.2（−0.3%）、0.5（−1%），带噪的 q=0.75 仍高于干净的 q=1。速度与抗噪的镜像在实验里对上了。"
+        },
+        {
+          "t": "h",
+          "text": "与已有工作的差别"
+        },
+        {
+          "t": "p",
+          "text": "q-log 那族损失（L_q likelihood、generalized cross-entropy、α-loss）原本用在有观测标签的抗噪分类上；这篇把它挪到「对隐变量推理轨迹取边际」，同一个族就把 RL 与最大边际似然连了起来。对照线很清楚：TRICE 落在 q=1，STaR 与 RB-RLOO 落在 q=0；Tajwar 等 2026 用截断 log p 在 RL 与最大似然之间插值，但没有样本成功时估计量为零，冷启动照样卡住，这正是本文往前挪的那一步。"
+        },
+        {
+          "t": "h",
+          "text": "局限与争议（我的判断；作者在 §I 也写了大部分）"
+        },
+        {
+          "t": "ul",
+          "items": [
+            "规模证据偏薄：所有多 seed 结果都在 Qwen 3 0.6B，8B 与 Gemma 4 E4B 是单 seed 单次。阈值随规模上移（0.6B 0.75 → 8B 0.85），若趋势延续，更大模型可能要把 q 推到接近 1，那「用中间 q 兼顾抗噪」这个卖点在大模型上还剩多少，论文没有回答。",
+            "GARL 不稳：默认学习率、带 prompt、且已经逃出冷启动之后会崩；降到五分之一学习率能在两个 epoch 内不崩，但 HotPotQA 训到四个 epoch 又出现（附录 H）。这不是能略过的工程细节。",
+            "PAFT 只是「学得快」：带 prompt 时比 matched-reward GRPO 收敛快，但在 HotPotQA 与 MuSiQue 上最终落后，作者自己也这么写。",
+            "领先幅度被削过：估计器 teacher-force 单一规范答案格式，不像 GRPO 能接受「格式不同但答案对」的 verifier，所以优势不能直接读成方法优越。",
+            "理论是风格化的：单样本、梯度流、score 有界、精确匹配监督；多样本干扰只有下界（§D.4），退火 q 的三相位配方完全没做实验。",
+            "数字口径：正文 §5.4 写 8B 的 m@16 相对塑形 GRPO 领先 +1.4 到 +6.9，博客写 +3.7 到 +6.9，端点对不上；我按 Table 1 逐行核到 q=0.85 是 +4.2/+4.4/+5.3。引用一律以正文表为准。"
+          ]
+        },
+        {
+          "t": "h",
+          "text": "怎么读"
+        },
+        {
+          "t": "p",
+          "text": "前置只要三样：交叉熵与 softmax、期望与方差（为什么 ratio 估计有偏）、梯度流是什么（把 SGD 想成连续版梯度下降，不懂就当成「步长无限小的梯度下降」）。约两小时够拿到主干，别从头读到尾：第 2 页图 1 与 §2 的 J_Q 定义三十分钟（图 1 是梯度放大倍数对成功率，log-log 下是斜率 −q 的直线）；§3 的式(3) ṗ=p^{2−q}‖s‖² 与定理 3.1、3.2 四十分钟，这一段是骨架，看懂 2−q 这个指数，后面全是它的推论；第 4 页图 2 的相变二十分钟，只看 q 从 0 扫到 1 时曲线的抬升点；第 10、11 页的 Table 1、Table 2 共二十分钟。§4 的估计器推导与附录 B/E 的证明第一遍跳过。"
+        },
+        {
+          "t": "callout",
+          "text": "立刻能做的一件事：翻到第 4 页图 2，先只看横轴 q 与三条曲线的抬升点，再回头对照式(3) ṗ = p^{2−q}‖s‖²。你会看到一句朴素的直觉被写成了公式——「模型现在几乎答不对的题，梯度就该被打得更狠」，而 2−q 这个指数决定了是多花几步，还是多花几个数量级。"
         }
       ]
     }
