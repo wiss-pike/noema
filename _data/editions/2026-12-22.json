@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-22",
+  "window": "2026-12-21 08:00 至 2026-12-22 08:00（北京时间）",
+  "lead": "今天 AI 五条：Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，首次让模型直接产出可导出的 3D 模型；OpenAI 推出 Voyager，把未公开的 GPT-Ada 先给 AMD、Shopify、Epic 用，同日还发布网络安全模型 GPT-6.2 Cyber；美国众议院 331 票对 0 票把芯片出口管制法案送交特朗普；微软 CEO 纳德拉撰文批评前沿 AI 实验室「先放火、再卖灭火器」；堪萨斯州因 AI 网络攻击宣布全州灾难紧急状态。时事三条：星舰第 16 次试飞成功，助推器首次被塔臂接住，飞船今晚返航再试塔捕；安理会推荐波拉德明年 1 至 2 月代理联合国秘书长；鲁比奥承认美国离结束伊朗战争还远，霍尔木兹海峡再有两艘油轮遇袭。",
+  "note": "本期未取得路透、AP、BBC、彭博等站点的原文直链（抓取超时或被拒），美方消息以 CNBC、TechCrunch 原文及央视新闻、新华社、中新网转述为准；第 5 条堪萨斯州目前只有中文来源转述，已在条目中标注。",
+  "entries": [
+    {
+      "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，新增可直接导出的 3D 建模能力",
+      "category": "AI·大模型",
+      "points": [
+        "美东时间 12 月 21 日，Anthropic 发布 Claude Opus 5.6 和 Claude Sonnet 5.6，距上一代 5.5（9 月）约三个月。Opus 5.6 主攻复杂编程、专业知识工作与视觉空间理解；Sonnet 5.6 成为 Claude 免费用户默认模型，更擅长查表格、清理收件箱这类重复任务。",
+        "新功能「3D 构建」：生成的 3D 模型可编辑、可分享，还能导出 CAD 格式用于制造；Unity 用预发布版 Opus 5.6 实时生成了蒙特利尔办公室的三维模型。",
+        "价格不变：Opus 5.6 每百万 token 输入 4 美元、输出 20 美元；Sonnet 5.6 为 2 美元和 10 美元。Anthropic 自测称多项基准领先 GPT-6.3 Astra 和 Gemini 4 Neon，这属于厂商自评，尚无独立复现。",
+        "安全措施同步收紧：两款模型都加上了生物与网络安全护栏，Opus 5.6 额外限制高级 AI 研发用途、密码分析和视觉输出滥用，并更新了 Claude 的「宪法」；公司称初期宁可过严，正常提问也可能被拦。",
+        "为什么值得注意：模型竞赛已经从跑分卷到能直接产出可制造的工程文件；同时 Anthropic 刚因禁止用 Claude 做预训练研究被马斯克、Hugging Face CEO 公开批评，能力扩张与用途限制在同一天一起落地。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Anthropic and OpenAI announce new models as safety debate intensifies",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        },
+        {
+          "label": "TechCrunch：Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+        },
+        {
+          "label": "36氪：Claude 5.6 深夜登场：能力越来越强，禁区越来越多",
+          "url": "https://36kr.com/p/4122560022728963"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI 推出 Voyager，把未发布的 GPT-Ada 先给 AMD、Shopify、Epic 用",
+      "category": "AI·产业",
+      "points": [
+        "12 月 21 日，OpenAI 宣布 Voyager 计划，向挑选出来的企业和研究者开放尚未公开发布的前沿模型，核心是 GPT-Ada（以 Ada Lovelace 命名）；按 token 收费，但价格未公布。首批合作伙伴包括 AMD、Shopify、Epic Games。",
+        "OpenAI 称 GPT-Ada 是「有史以来最强的模型之一」，内部使用已经「带来变革」；TechCrunch 引述的例子说，帮芯片公司改进软件可能把 1 亿美元硬件账单降到 2800 万美元。模型能力边界与 IP 归属条款未公开。",
+        "OpenAI 研究员 Noam Brown 在 X 发文为 GPT-Ada 宣传，认为它的 AI 研究能力值得期待。这是研究者个人表态，不是公司披露。",
+        "同一天 OpenAI 还发布 GPT-6.2 Cyber，称其最擅长「找漏洞、修相关 bug、对自己打的补丁做红队测试」，通过审批制项目 Daybreak Red 向安全团队开放。",
+        "为什么值得注意：前沿模型开始分层，最强的一档先给大客户和安全团队，不公开发布；同日 Anthropic 与 OpenAI 同时出招，说明下一阶段竞争的是「分发权」。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+          "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+        },
+        {
+          "label": "CNBC：OpenAI launches Voyager, bringing advanced models and capabilities to select companies",
+          "url": "https://www.cnbc.com/2026/12/21/openai-launches-voyager-program-select-companies-researchers.html"
+        },
+        {
+          "label": "X @polynoamial（OpenAI 研究员 Noam Brown）",
+          "url": "https://x.com/polynoamial/status/2135017304492564807"
+        },
+        {
+          "label": "CNBC：Anthropic and OpenAI announce new models as safety debate intensifies（GPT-6.2 Cyber 部分）",
+          "url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html"
+        }
+      ]
+    },
+    {
+      "title": "美众议院 331 比 0 通过芯片出口管制法案，送交特朗普",
+      "category": "AI·出口管制",
+      "points": [
+        "12 月 21 日下午，美国众议院以 331 票赞成、0 票反对通过一揽子芯片出口管制法案，参议院已于 20 日凌晨一致通过同一文本，现已送交总统特朗普；白宫尚未说明他是否签署。",
+        "打包的三部法案：AI Overwatch Act 把顶级 AI 芯片出口禁令写成法律，并让国会有权审查甚至否决具体出口许可；MATCH Act 限制向中国等对手国家出售芯片制造设备；Chip Security Act 要求芯片具备防违规转运的位置验证机制。",
+        "背景：英伟达与新加坡 Megaspeed 的芯片转运丑闻曝光后，国会两党对商务部执法不满。共和党议员麦考尔称「正是英伟达丑闻唤醒了美国人民，这就是这些出口管制重要的原因」。",
+        "口径差异：CNBC 与路透聚焦英伟达丑闻和两院闯关过程；国内财经媒体更强调「管制从行政令变成难回头的法律」，以及中国算力要补软件生态的后果。",
+        "为什么值得注意：两院零反对票意味着即使总统否决也能被三分之二推翻；美国对华芯片管制从可调整的政策变成法律，荷兰 ASML、日本设备商等盟友企业也会被牵连。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：House passes AI export control bills, sending them to Trump amid Nvidia scandal fallout",
+          "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html"
+        },
+        {
+          "label": "华尔街见闻：美国国会全票通过的芯片法案 将2031年设为终局之战",
+          "url": "https://wallstreetcn.com/member/articles/3788628"
+        }
+      ]
+    },
+    {
+      "title": "纳德拉撰文：前沿 AI 实验室先制造网络安全危机，再从中牟利",
+      "category": "AI·安全",
+      "points": [
+        "微软 CEO 纳德拉 12 月 20 日在个人博客发表《火的非对称性》，批评前沿 AI 实验室一边制造网络安全危机、一边出售防护。他引述摩根大通 CEO 戴蒙的话：向这些实验室买防御，就像「从纵火犯手里买灭火器」。",
+        "核心论点：每当前沿实验室发布更强的模型，企业就得多付一笔钱，只为了「和昨天一样安全」，这等于给企业加了一笔「永久税」。他形容实验室把网络安全做成了「黑手党式的保护费生意」。",
+        "他提出的解法是「按设计验证」的防御能力，而不是只擅长找漏洞的攻击能力。",
+        "为什么值得注意：微软既是企业安全的大卖家，也是 OpenAI 最大投资方；纳德拉公开说这话，等于承认前沿模型军备与网络攻防已经绑在一起，也呼应了同一天的堪萨斯州事件。"
+      ],
+      "sources": [
+        {
+          "label": "TechCrunch：Microsoft CEO blasts AI labs for creating a cybersecurity crisis, then cashing in on it",
+          "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+        },
+        {
+          "label": "CNBC：Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
+          "url": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html"
+        },
+        {
+          "label": "Satya Nadella 个人博客：The Asymmetry of Fire",
+          "url": "https://snscratchpad.com/posts/the-asymmetry-of-fire/"
+        }
+      ]
+    },
+    {
+      "title": "堪萨斯州因 AI 网络攻击宣布灾难紧急状态",
+      "category": "AI·社会",
+      "points": [
+        "当地时间 12 月 21 日，美国堪萨斯州州长劳拉·凯利宣布全州进入灾难紧急状态并签署行政令，应对导致州劳工部失业保险系统下线的人工智能网络攻击。",
+        "州劳工部 12 月 8 日发现系统有可疑活动后关闭公众访问，至今尚未安全恢复；行政令暂停失业救济申请补报的两周期限，允许受理超期补报，并强调符合条件的申请人不会因系统下线失去应得福利。",
+        "背景：美国 12 月首申失业金人数刚降至 57 年低点，但多州失业保险系统遭网络攻击、申报渠道中断，这份强劲就业数据的可靠性已受到质疑。",
+        "来源说明：这条目前只找到央视新闻、财联社等中文转述的美国方面消息，没有取得可核实的英文原文链接；具体攻击手法与归因尚未公开，请当作待确认信息看。",
+        "为什么值得注意：AI 网络攻击第一次把州级公共服务打到需要宣布灾难紧急状态，也让「前沿模型既会攻、又会守」的争论落到真实账单上。"
+      ],
+      "sources": [
+        {
+          "label": "央视新闻：美堪萨斯州宣布进入灾难紧急状态 应对州劳工部遭网络攻击",
+          "url": "https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=6326166770543977958&channelId=1119"
+        },
+        {
+          "label": "财联社：环球市场（SpaceX 星舰尝试一塔双捕 美国堪萨斯州因网络攻击进入紧急状态）",
+          "url": "https://www.cls.cn/detail/2568334"
+        }
+      ]
+    },
+    {
+      "title": "星舰第 16 次试飞成功发射，助推器首次被塔臂接住",
+      "category": "时事·航天",
+      "points": [
+        "美东 12 月 21 日下午（北京时间 22 日清晨），SpaceX 星舰第 16 次试飞从得克萨斯州 Starbase 第二发射台升空，起飞不到 3 分钟两级分离。",
+        "Super Heavy 助推器调头飞回，被发射塔的「筷子」机械臂稳稳夹住。这是 V3 版助推器首次被塔捕，也是星舰历史上第 4 次接住助推器，上一次还是 2025 年 3 月。",
+        "飞船入轨后计划绕地球约 14 圈、飞行约 22 小时，12 月 22 日（美东周二）返回大气层，再尝试被同一座塔的机械臂接住；SpaceX 需要先把助推器挪走给它腾位置。",
+        "11 月的第 15 次试飞已首次接住飞船，但同一任务里两级都被塔捕、整箭回收从未成功过。",
+        "为什么值得注意：马斯克把完全可重复使用称为火箭的「圣杯」，这是大幅压低发射成本、扩建星链和未来轨道 AI 数据中心的前提；若飞船也接住，人类将第一次在同一任务回收轨道级火箭的上下两级。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：SpaceX launches Starship in bid for first full rocket recovery",
+          "url": "https://www.cnbc.com/2026/12/21/spacex-launches-starship-in-bid-for-first-full-rocket-recovery.html"
+        },
+        {
+          "label": "财联社：SpaceX 星舰尝试一塔双捕 美国堪萨斯州因网络攻击进入紧急状态",
+          "url": "https://www.cls.cn/detail/2568334"
+        }
+      ]
+    },
+    {
+      "title": "安理会推荐波拉德任代理秘书长，任期明年 1 至 2 月",
+      "category": "时事·国际",
+      "points": [
+        "12 月 21 日下午，联合国安理会闭门会议通过第 2846 号决议，推荐来自圭亚那的联合国副秘书长凯瑟琳·波拉德任代理秘书长，任期 2027 年 1 月 1 日至 2 月 28 日；决议同时明确，她不被考虑为下一任秘书长人选。",
+        "现任秘书长古特雷斯任期 12 月 31 日结束。下任秘书长遴选 2025 年 11 月启动，安理会自 7 月 30 日以来已举行 11 轮意向性投票，仍无人达到推荐门槛（至少 9 票鼓励，且五个常任理事国都不投「劝阻」票）。",
+        "领跑的哥斯达黎加前副总统、联合国贸发会议秘书长格林斯潘，在最新数轮投票中都受到两个常任理事国的「劝阻」，僵局因此拖到年底。",
+        "上一次出现代理秘书长是 1961 年，时任秘书长哈马舍尔德赴刚果途中因空难身亡，吴丹被任命为代理秘书长，约一年后正式出任。",
+        "为什么值得注意：这是联合国 78 年来第二次由代理秘书长接班，说明五常在下任人选中分歧难解；波拉德任职的两个月里，遴选还会继续。"
+      ],
+      "sources": [
+        {
+          "label": "新华社：安理会向联大推荐联合国副秘书长波拉德为代理秘书长",
+          "url": "https://www.news.cn/world/20261222/746839ae9a914191b192b7d8df888d5d/c.html"
+        },
+        {
+          "label": "中国新闻网：安理会通过决议 向联大推荐波拉德为联合国代理秘书长",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-22/10752671.shtml"
+        }
+      ]
+    },
+    {
+      "title": "鲁比奥承认离结束伊朗战争还远，霍尔木兹海峡油轮再遇袭",
+      "category": "时事·中东",
+      "points": [
+        "美国国务卿鲁比奥在福克斯新闻 12 月 19 日播出的采访中表示，美国并没有更接近解决伊朗战争；他声称只有伊朗石油出不去，「其他所有人的石油都出得去」，霍尔木兹海峡航运已「很大程度恢复」。",
+        "周末伊朗革命卫队称，两艘走「未授权航线」的油轮在霍尔木兹海峡触水雷爆炸起火；周一英国海事贸易行动办公室（UKMTO）又通报一艘散货船和一艘油轮遇袭。",
+        "UKMTO 说，过去 72 小时美军协助了 100 多艘船过境，而该海峡历史日均通行约 138 艘。周一布伦特原油涨 0.64% 至 90.60 美元/桶，WTI 涨 0.75% 至 81.86 美元/桶。",
+        "为什么值得注意：谈判没进展、海上袭击不断，油价就会持续带着风险溢价；霍尔木兹海峡战前承担全球约两成石油与液化天然气运输，国内成品油调价也会被传导。"
+      ],
+      "sources": [
+        {
+          "label": "CNBC：Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
+          "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html"
+        }
+      ]
+    }
+  ]
+}
